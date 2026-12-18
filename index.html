@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAL P1 – Algebra &amp; Functions (1.1–1.12)</title>
+<meta name="description" content="Interactive lessons, graphs and exam-style questions for Edexcel IAL Pure Mathematics 1, spec points 1.1 to 1.12.">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#1b1f2a;--mute:#5d6577;--line:#e2e5ee;
+  --acc:#3b6ef5;--acc2:#e0408a;--ok:#1f9d55;--bad:#d64545;--warn:#c98a00;
+  --easy:#1f9d55;--med:#c98a00;--hard:#d64545;--exam:#7c4dff;
+  --c1:#3b6ef5;--c2:#e0408a;--c3:#1f9d55;--c4:#f08c00;--grid:#e9ecf3;--axis:#8a93a6;
+  --soft:#eef2ff;--code:#f2f4f8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1218;--card:#181c25;--ink:#e8ebf2;--mute:#9aa3b5;--line:#2a3040;
+  --acc:#6d95ff;--acc2:#ff6fae;--ok:#3ccf7d;--bad:#ff6b6b;--warn:#ffc043;
+  --easy:#3ccf7d;--med:#ffc043;--hard:#ff6b6b;--exam:#a98bff;
+  --c1:#6d95ff;--c2:#ff6fae;--c3:#3ccf7d;--c4:#ffa94d;--grid:#232937;--axis:#6b7488;
+  --soft:#1d2436;--code:#202636;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+header.top .brand{font-weight:700;font-size:17px;flex:1;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .brand small{color:var(--mute);font-weight:500}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:15px;cursor:pointer}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+nav.side{width:270px;flex:none;padding:14px 10px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;border-right:1px solid var(--line)}
+nav.side a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.side a:hover{background:var(--soft)}
+nav.side a.on{background:var(--soft);font-weight:650}
+nav.side .ref{font-variant-numeric:tabular-nums;color:var(--mute);width:34px;flex:none}
+nav.side .tick{margin-left:auto;color:var(--ok);font-size:13px}
+nav.side h4{margin:14px 10px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+main{flex:1;min-width:0;padding:18px 16px 80px}
+.wrap{max-width:860px;margin:0 auto}
+@media (max-width:900px){
+  nav.side{position:fixed;left:0;top:0;height:100vh;z-index:40;background:var(--card);transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  nav.side.open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}
+  .scrim.open{display:block}
+}
+@media (min-width:901px){#menuBtn{display:none}.scrim{display:none!important}}
+h1{font-size:26px;line-height:1.25;margin:6px 0 4px}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:16.5px;margin:14px 0 6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.card.key{border-left:5px solid var(--acc)}
+.card.trap{border-left:5px solid var(--bad)}
+.card.tip{border-left:5px solid var(--ok)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;vertical-align:middle}
+.pill.E{background:var(--easy)}.pill.M{background:var(--med)}.pill.H{background:var(--hard)}.pill.X{background:var(--exam)}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0}
+.law div{background:var(--soft);border-radius:10px;padding:8px 10px;text-align:center;font-size:17px}
+.law div small{display:block;color:var(--mute);font-size:12.5px}
+/* maths */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .08em}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .18em}
+.fr>span:last-child{padding:0 .18em}
+sup .fr,sup.f .fr{font-size:.95em;vertical-align:.15em}
+sup{font-size:.72em}
+.ol{border-top:1.4px solid currentColor;padding:0 .08em;margin-left:-.04em}
+.mth{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.06em}
+.big{font-size:1.18em}
+.center{text-align:center}
+.eq{display:block;text-align:center;margin:8px 0;font-size:1.1em}
+/* worked examples */
+.ex .q{font-weight:600}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;position:relative;padding:8px 10px 8px 40px;margin:6px 0;background:var(--soft);border-radius:10px}
+.steps li.show{display:block;animation:fade .25s}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:650;border-radius:10px;padding:8px 14px;font-size:14.5px;cursor:pointer;margin:6px 6px 0 0}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+/* widgets */
+.widget{border:2px solid var(--acc);}
+.widget h2::before{content:"▶ ";color:var(--acc)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px;margin:8px 0}
+label.sl{display:grid;grid-template-columns:auto 1fr 52px;align-items:center;gap:8px;font-size:14.5px}
+label.sl input{width:100%;accent-color:var(--acc)}
+.sl-v{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}
+.inrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.inrow label{display:flex;align-items:center;gap:6px;font-size:14.5px}
+input.n,select.n{width:74px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+select.n{width:auto}
+.plotwrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:8px 0;touch-action:none}
+.plotwrap canvas{display:block;width:100%}
+.readout{position:absolute;right:8px;top:6px;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
+.out{background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15.5px}
+.out .r{margin:3px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--mute);margin-top:4px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table.grid{border-collapse:collapse;margin:8px auto;font-size:15px}
+table.grid td,table.grid th{border:1.5px solid var(--line);padding:6px 12px;text-align:center}
+table.grid th{background:var(--soft)}
+.good{color:var(--ok);font-weight:700}.badc{color:var(--bad);font-weight:700}
+/* questions */
+.qfilter{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.qfilter button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:13.5px;cursor:pointer}
+.qfilter button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.qq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.qq.done{border-color:var(--ok)}
+.qq .qh{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:13px;color:var(--mute)}
+.qq .qh .mk{margin-left:auto;font-weight:700}
+.qq .fields{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0}
+.qq .fields label{display:flex;align-items:center;gap:6px}
+.qq .fields input{width:92px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:15.5px}
+.qq .opts{display:grid;gap:6px;margin:8px 0}
+.qq .opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15.5px;cursor:pointer}
+.qq .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.qq .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:6px;font-weight:650}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:10px}
+.sol.show{display:block}
+.sol ol{margin:4px 0;padding-left:20px}
+.selfmark{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}
+.selfmark button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}
+.selfmark button.on{background:var(--exam);border-color:var(--exam);color:#fff}
+/* home */
+.grid-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.lc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .12s}
+.lc:hover{transform:translateY(-2px);border-color:var(--acc)}
+.lc .r1{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.lc .t{font-weight:650;margin:3px 0 6px;line-height:1.35}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.hero{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:18px;padding:20px;margin:6px 0 16px}
+.hero h1{color:#fff;margin:0 0 6px}
+.hero p{margin:0;opacity:.95}
+.diff{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid}
+.diff.Easy{color:var(--easy)}.diff.Medium{color:var(--med)}.diff.Hard{color:var(--hard)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.confident{display:flex;align-items:center;gap:10px;font-weight:650}
+.confident input{width:22px;height:22px;accent-color:var(--ok)}
+.timer{position:sticky;top:60px;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:2px solid var(--exam);border-radius:14px;padding:10px 14px;margin:10px 0}
+.timer .clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:110px}
+.timer .clock.low{color:var(--bad)}
+.score{margin-left:auto;font-weight:700}
+.muted{color:var(--mute)}
+.small{font-size:13.5px}
+hr.s{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn" id="menuBtn" aria-label="Open lesson menu">☰</button>
+  <div class="brand" onclick="location.hash=''">IAL P1 <small>· Algebra &amp; functions 1.1–1.12</small></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main><div class="wrap" id="app"></div></main>
+</div>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $ = (s, e = document) => e.querySelector(s);
+function h(tag, attrs = {}, html) {
+  const e = document.createElement(tag);
+  for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on') && typeof attrs[k] === 'function') e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+// maths markup
+const F = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const S = x => `√<span class="ol">${x}</span>`;
+const CR = x => `∛<span class="ol">${x}</span>`;
+const NR = (n, x) => `<sup>${n}</sup>√<span class="ol">${x}</span>`;
+const P = (b, e) => `${b}<sup>${e}</sup>`;
+const PF = (b, n, d, neg) => `${b}<sup>${neg ? '−' : ''}${F(n, d)}</sup>`;
+const M = s => `<span class="mth">${s}</span>`;
+
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+const minus = s => String(s).replace(/-/g, '−');
+function num(x, dp = 3) {
+  if (!isFinite(x)) return '—';
+  if (Math.abs(x - Math.round(x)) < 1e-9) return minus(String(Math.round(x)));
+  return minus(String(+x.toFixed(dp)));
+}
+// reduced fraction (integers) as HTML
+function fr(n, d = 1) {
+  if (d === 0) return 'undefined';
+  if (d < 0) { n = -n; d = -d; }
+  const g = gcd(n, d); n /= g; d /= g;
+  const sg = n < 0 ? '−' : '';
+  if (d === 1) return sg + Math.abs(n);
+  return sg + F(Math.abs(n), d);
+}
+// try to show a decimal as a simple fraction
+function nice(x) {
+  if (!isFinite(x)) return '—';
+  for (let d = 1; d <= 12; d++) {
+    const n = Math.round(x * d);
+    if (Math.abs(n / d - x) < 1e-9) return fr(n, d);
+  }
+  return num(x, 2);
+}
+function plainNice(x) {
+  for (let d = 1; d <= 12; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return d === 1 ? num(n) : `${n < 0 ? '−' : ''}${Math.abs(n)}/${d}`; }
+  return num(x, 2);
+}
+// polynomial (coefficients highest power first) -> HTML
+function poly(cs, v = 'x', fmt = num) {
+  let out = ''; const n = cs.length - 1;
+  cs.forEach((c, i) => {
+    const p = n - i;
+    if (Math.abs(c) < 1e-12) return;
+    const neg = c < 0, ac = Math.abs(c);
+    let coef = (Math.abs(ac - 1) < 1e-12 && p > 0) ? '' : fmt(ac);
+    const vv = p === 0 ? '' : (p === 1 ? v : `${v}<sup>${p}</sup>`);
+    out += out ? (neg ? ' − ' : ' + ') : (neg ? '−' : '');
+    out += coef + vv;
+  });
+  return out || '0';
+}
+const sgn = (x, fmt = num) => (x < 0 ? ' − ' : ' + ') + fmt(Math.abs(x));
+// a + b√n as HTML (a,b numbers or html via fr)
+function surdTerm(coefHtml, coef, n) {
+  if (coef === 0) return '';
+  const a = Math.abs(coef);
+  return (a === 1 ? '' : coefHtml) + S(n);
+}
+function sqrtSimp(N) {
+  for (let i = Math.floor(Math.sqrt(N)); i > 1; i--) if (N % (i * i) === 0) return [i, N / (i * i)];
+  return [1, N];
+}
+// exact roots of ax^2+bx+c (integers)
+function qroots(a, b, c) {
+  const D = b * b - 4 * a * c;
+  if (D < 0) return { D, n: 0, v: [], s: [] };
+  const r = Math.sqrt(D);
+  if (Number.isInteger(r)) {
+    let x1 = (-b - r) / (2 * a), x2 = (-b + r) / (2 * a);
+    let s1 = fr(-b - r, 2 * a), s2 = fr(-b + r, 2 * a);
+    if (x1 > x2) { [x1, x2] = [x2, x1];[s1, s2] = [s2, s1]; }
+    if (D === 0) return { D, n: 1, v: [x1], s: [s1] };
+    return { D, n: 2, v: [x1, x2], s: [s1, s2] };
+  }
+  const [k, m] = sqrtSimp(D);
+  let A = 2 * a, B = -b, K = k;
+  if (A < 0) { A = -A; B = -B; }
+  const g = gcd(gcd(B, K), A); A /= g; B /= g; K /= g;
+  const lo = (-b - r) / (2 * a), hi = (-b + r) / (2 * a);
+  const v = [Math.min(lo, hi), Math.max(lo, hi)];
+  const kStr = K === 1 ? '' : K;
+  const mk = sg => {
+    const top = (B === 0 ? (sg < 0 ? '−' : '') : minus(String(B)) + (sg < 0 ? ' − ' : ' + ')) + kStr + S(m);
+    return A === 1 ? top : F(top, A);
+  };
+  return { D, n: 2, v, s: [mk(-1), mk(1)], pm: (A === 1 ? (B === 0 ? '±' : minus(String(B)) + ' ± ') + kStr + S(m) : F((B === 0 ? '±' : minus(String(B)) + ' ± ') + kStr + S(m), A)) };
+}
+// parse a typed answer: integers, decimals, fractions a/b, negative signs (incl. unicode minus)
+function parseAns(s) {
+  if (s == null) return NaN;
+  s = String(s).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/^\+/, '');
+  if (s === '') return NaN;
+  const m = s.match(/^(-?)\(?(-?\d*\.?\d+)\)?\/\(?(-?\d*\.?\d+)\)?$/);
+  if (m) { const v = parseFloat(m[2]) / parseFloat(m[3]); return m[1] ? -v : v; }
+  if (/^-?\d*\.?\d+$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ================= storage ================= */
+const store = {
+  k: 'ialP1lessons.v1', d: { conf: {}, q: {} },
+  load() { try { const x = JSON.parse(localStorage.getItem(this.k)); if (x) this.d = Object.assign({ conf: {}, q: {} }, x); } catch (e) { } },
+  save() { try { localStorage.setItem(this.k, JSON.stringify(this.d)); } catch (e) { } }
+};
+store.load();
+
+/* ================= plotting ================= */
+class Plot {
+  constructor(parent, o = {}) {
+    this.xmin = o.xmin ?? -10; this.xmax = o.xmax ?? 10; this.ymin = o.ymin ?? -10; this.ymax = o.ymax ?? 10;
+    this.H0 = o.height || 320; this.square = !!o.square;
+    this.wrap = h('div', { class: 'plotwrap' });
+    this.c = h('canvas'); this.ro = h('div', { class: 'readout' }, 'tap/drag to read coordinates');
+    this.wrap.append(this.c, this.ro); parent.appendChild(this.wrap);
+    this.ctx = this.c.getContext('2d');
+    this.render = () => { };
+    const pos = e => { const r = this.c.getBoundingClientRect(); return [this.ix(e.clientX - r.left), this.iy(e.clientY - r.top)]; };
+    const move = e => { const [x, y] = pos(e); this.ro.textContent = `(${x.toFixed(2)}, ${y.toFixed(2)})`; if (this.onPointer) this.onPointer(x, y); };
+    this.c.addEventListener('pointermove', move);
+    this.c.addEventListener('pointerdown', e => { move(e); if (this.onTap) { const [x, y] = pos(e); this.onTap(x, y); } });
+    if (window.ResizeObserver) new ResizeObserver(() => this.draw()).observe(this.wrap);
+    else window.addEventListener('resize', () => this.draw());
+    requestAnimationFrame(() => this.draw());
+  }
+  X(x) { return (x - this.xmin) / (this.xmax - this.xmin) * this.W; }
+  Y(y) { return this.Hh - (y - this.ymin) / (this.ymax - this.ymin) * this.Hh; }
+  ix(p) { return this.xmin + p / this.W * (this.xmax - this.xmin); }
+  iy(p) { return this.ymin + (this.Hh - p) / this.Hh * (this.ymax - this.ymin); }
+  step(span, px) { const raw = span / Math.max(4, px / 55); const p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
+  draw() {
+    const W = this.wrap.clientWidth; if (!W) return;
+    const H = this.square ? Math.min(W, 460) : this.H0;
+    const dpr = window.devicePixelRatio || 1;
+    this.W = W; this.Hh = H;
+    this.c.width = Math.round(W * dpr); this.c.height = Math.round(H * dpr); this.c.style.height = H + 'px';
+    const g = this.ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.col = { ink: css('--ink'), mute: css('--mute'), grid: css('--grid'), axis: css('--axis'), card: css('--card'), c1: css('--c1'), c2: css('--c2'), c3: css('--c3'), c4: css('--c4'), ok: css('--ok'), bad: css('--bad') };
+    g.fillStyle = this.col.card; g.fillRect(0, 0, W, H);
+    // grid
+    const sx = this.step(this.xmax - this.xmin, W), sy = this.step(this.ymax - this.ymin, H);
+    g.lineWidth = 1; g.strokeStyle = this.col.grid; g.beginPath();
+    for (let x = Math.ceil(this.xmin / sx) * sx; x <= this.xmax; x += sx) { g.moveTo(this.X(x) + .5, 0); g.lineTo(this.X(x) + .5, H); }
+    for (let y = Math.ceil(this.ymin / sy) * sy; y <= this.ymax; y += sy) { g.moveTo(0, this.Y(y) + .5); g.lineTo(W, this.Y(y) + .5); }
+    g.stroke();
+    this.render(this);
+    // axes on top of shading but under curves: draw now then curves were drawn in render... so draw axes first by convention
+  }
+  axes() {
+    const g = this.ctx, W = this.W, H = this.Hh;
+    const sx = this.step(this.xmax - this.xmin, W), sy = this.step(this.ymax - this.ymin, H);
+    g.strokeStyle = this.col.axis; g.lineWidth = 1.4; g.beginPath();
+    const y0 = Math.min(Math.max(this.Y(0), 0), H), x0 = Math.min(Math.max(this.X(0), 0), W);
+    g.moveTo(0, y0); g.lineTo(W, y0); g.moveTo(x0, 0); g.lineTo(x0, H); g.stroke();
+    g.fillStyle = this.col.mute; g.font = '11px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let x = Math.ceil(this.xmin / sx) * sx; x <= this.xmax; x += sx) {
+      if (Math.abs(x) < 1e-9) continue; const px = this.X(x); if (px < 8 || px > W - 8) continue;
+      g.fillText(num(x), px, Math.min(y0 + 3, H - 14));
+    }
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let y = Math.ceil(this.ymin / sy) * sy; y <= this.ymax; y += sy) {
+      if (Math.abs(y) < 1e-9) continue; const py = this.Y(y); if (py < 8 || py > H - 8) continue;
+      g.fillText(num(y), Math.max(x0 - 4, 22), py);
+    }
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('O', x0 + 3, y0 + 2);
+    g.font = 'italic 13px Georgia,serif'; g.fillStyle = this.col.ink;
+    g.fillText('x', W - 12, y0 - 18); g.fillText('y', x0 + 6, 4);
+  }
+  dash(o) { this.ctx.setLineDash(o && o.dash ? [7, 6] : []); }
+  fn(f, col, o = {}) {
+    const g = this.ctx; g.strokeStyle = col; g.lineWidth = o.w || 2.6; this.dash(o);
+    const a = o.from ?? this.xmin, b = o.to ?? this.xmax;
+    const N = Math.max(300, Math.round(this.W * 1.5)); const span = (this.ymax - this.ymin);
+    g.beginPath(); let pen = false, py = null;
+    for (let i = 0; i <= N; i++) {
+      const x = a + (b - a) * i / N; const y = f(x);
+      if (!isFinite(y) || Math.abs(y - (this.ymin + this.ymax) / 2) > span * 8) { pen = false; py = null; continue; }
+      if (py !== null && Math.abs(y - py) > span * 1.5) pen = false;
+      const X = this.X(x), Y = this.Y(y);
+      if (!pen) { g.moveTo(X, Y); pen = true; } else g.lineTo(X, Y);
+      py = y;
+    }
+    g.stroke(); g.setLineDash([]);
+  }
+  seg(x1, y1, x2, y2, col, o = {}) { const g = this.ctx; g.strokeStyle = col; g.lineWidth = o.w || 2; this.dash(o); g.beginPath(); g.moveTo(this.X(x1), this.Y(y1)); g.lineTo(this.X(x2), this.Y(y2)); g.stroke(); g.setLineDash([]); }
+  vline(x, col, o = {}) { this.seg(x, this.ymin, x, this.ymax, col, o); }
+  hline(y, col, o = {}) { this.seg(this.xmin, y, this.xmax, y, col, o); }
+  ellipse(cx, cy, r, col, o = {}) { const g = this.ctx; g.strokeStyle = col; g.lineWidth = o.w || 2.6; this.dash(o); g.beginPath(); g.ellipse(this.X(cx), this.Y(cy), Math.abs(this.X(r) - this.X(0)), Math.abs(this.Y(r) - this.Y(0)), 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); }
+  pt(x, y, col, label, o = {}) {
+    if (!isFinite(x) || !isFinite(y)) return;
+    const g = this.ctx, X = this.X(x), Y = this.Y(y);
+    g.fillStyle = col; g.beginPath(); g.arc(X, Y, o.r || 5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = this.col.card; g.lineWidth = 1.5; g.stroke();
+    if (label) {
+      g.font = '600 12.5px system-ui,sans-serif';
+      const w = g.measureText(label).width;
+      let lx = X + 8, ly = Y - (o.below ? -8 : 20);
+      if (lx + w + 6 > this.W) lx = X - w - 10; if (ly < 2) ly = Y + 8; if (ly > this.Hh - 18) ly = Y - 22;
+      g.fillStyle = this.col.card; g.globalAlpha = .85; g.fillRect(lx - 3, ly - 1, w + 6, 17); g.globalAlpha = 1;
+      g.fillStyle = col; g.textBaseline = 'top'; g.textAlign = 'left'; g.fillText(label, lx, ly + 1);
+    }
+  }
+  label(x, y, s, col) { const g = this.ctx; g.font = '600 13px system-ui,sans-serif'; g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; let X = this.X(x) + 4; const w = g.measureText(s).width; if (X + w > this.W - 4) X = this.W - w - 4; g.fillText(s, Math.max(4, X), Math.min(Math.max(this.Y(y), 10), this.Hh - 10)); }
+  shade(test, col, alpha = .22, step = 3) {
+    const g = this.ctx; g.fillStyle = col; g.globalAlpha = alpha;
+    for (let px = 0; px < this.W; px += step) for (let py = 0; py < this.Hh; py += step) {
+      if (test(this.ix(px + step / 2), this.iy(py + step / 2))) g.fillRect(px, py, step, step);
+    }
+    g.globalAlpha = 1;
+  }
+  xband(intervals, col) { // highlight on x-axis
+    const g = this.ctx, y0 = Math.min(Math.max(this.Y(0), 4), this.Hh - 4);
+    g.strokeStyle = col; g.lineWidth = 7; g.globalAlpha = .75; g.lineCap = 'round';
+    for (const [a, b] of intervals) { g.beginPath(); g.moveTo(this.X(Math.max(a, this.xmin)), y0); g.lineTo(this.X(Math.min(b, this.xmax)), y0); g.stroke(); }
+    g.globalAlpha = 1; g.lineCap = 'butt';
+  }
+}
+
+/* ================= controls ================= */
+function slider(parent, label, min, max, step, val, cb, fmt = num) {
+  const row = h('label', { class: 'sl' }, `<span>${label}</span>`);
+  const inp = h('input', { type: 'range', min, max, step, value: val });
+  const out = h('span', { class: 'sl-v' }, fmt(+val));
+  inp.addEventListener('input', () => { out.innerHTML = fmt(+inp.value); cb && cb(); });
+  row.append(inp, out); parent.appendChild(row);
+  return { get v() { return +inp.value; }, set v(x) { inp.value = x; out.innerHTML = fmt(+inp.value); }, el: inp };
+}
+function numIn(parent, label, val, cb, w) {
+  const l = h('label', {}, `<span>${label}</span>`);
+  const inp = h('input', { class: 'n', type: 'number', value: val, step: 'any', inputmode: 'decimal' });
+  if (w) inp.style.width = w;
+  inp.addEventListener('input', () => cb && cb()); l.appendChild(inp); parent.appendChild(l);
+  return { get v() { const x = parseFloat(inp.value); return isFinite(x) ? x : 0; }, set v(x) { inp.value = x; }, el: inp };
+}
+function selIn(parent, label, opts, val, cb) {
+  const l = h('label', {}, label ? `<span>${label}</span>` : '');
+  const s = h('select', { class: 'n' });
+  opts.forEach(([v, t]) => { const o = h('option', { value: v }, t); if (v === val) o.selected = true; s.appendChild(o); });
+  s.addEventListener('change', () => cb && cb()); l.appendChild(s); parent.appendChild(l);
+  return { get v() { return s.value; }, set v(x) { s.value = x; }, el: s };
+}
+function checkIn(parent, label, val, cb) {
+  const l = h('label', {}, ''); const c = h('input', { type: 'checkbox' }); c.checked = !!val;
+  c.addEventListener('change', () => cb && cb()); l.append(c, document.createTextNode(' ' + label)); parent.appendChild(l);
+  return { get v() { return c.checked; }, set v(x) { c.checked = x; } };
+}
+const SIGNS = [['off', 'off'], ['<', '&lt;'], ['<=', '≤'], ['>', '&gt;'], ['>=', '≥']];
+const signTxt = s => ({ '<': '&lt;', '<=': '≤', '>': '&gt;', '>=': '≥' }[s] || s);
+const cmp = (a, s, b) => s === '<' ? a < b : s === '<=' ? a <= b : s === '>' ? a > b : s === '>=' ? a >= b : true;
+
+/* numeric inequality solver for h(x) [sign] 0 on [lo,hi]; returns intervals [[a,b,incA,incB]] */
+function solveIneq(hf, s, lo = -10, hi = 10, N = 4000) {
+  const strict = s === '<' || s === '>';
+  const test = x => { const v = hf(x); return isFinite(v) && cmp(v, s, 0); };
+  const out = []; let cur = null; let prevX = lo, prevT = test(lo);
+  if (prevT) cur = [-Infinity, null, false, false];
+  for (let i = 1; i <= N; i++) {
+    const x = lo + (hi - lo) * i / N; const t = test(x);
+    if (t !== prevT) {
+      // refine boundary
+      let a = prevX, b = x;
+      for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if (test(m) === prevT) a = m; else b = m; }
+      const bx = (a + b) / 2; const v = hf(bx);
+      const asym = !isFinite(v) || Math.abs(v) > 1e3;
+      const inc = !asym && !strict;
+      if (t) cur = [bx, null, inc, false];
+      else { cur[1] = bx; cur[3] = inc; out.push(cur); cur = null; }
+    }
+    prevX = x; prevT = t;
+  }
+  if (cur) { cur[1] = Infinity; out.push(cur); }
+  // isolated points for <= / >= (touching)
+  if (!strict) {
+    for (let i = 1; i < N; i++) {
+      const x = lo + (hi - lo) * i / N;
+      const a = hf(x - (hi - lo) / N), b = hf(x), c = hf(x + (hi - lo) / N);
+      if (Math.abs(b) < Math.abs(a) && Math.abs(b) < Math.abs(c) && !cmp(a, s, 0) && !cmp(c, s, 0)) {
+        // local min of |h| close to zero?
+        let L = x - (hi - lo) / N, R = x + (hi - lo) / N;
+        for (let k = 0; k < 60; k++) { const m1 = L + (R - L) / 3, m2 = R - (R - L) / 3; if (Math.abs(hf(m1)) < Math.abs(hf(m2))) R = m2; else L = m1; }
+        const xm = (L + R) / 2; if (Math.abs(hf(xm)) < 1e-6) out.push([xm, xm, true, true]);
+      }
+    }
+  }
+  return out.sort((p, q) => p[0] - q[0]);
+}
+function ivText(ivs, v = 'x', fmt = n => num(n, 2)) {
+  if (!ivs.length) return { ineq: 'no values of ' + v, set: '∅ (no solutions)' };
+  const one = ([a, b, ia, ib]) => {
+    if (a === b) return [`${v} = ${fmt(a)}`, `{${v} : ${v} = ${fmt(a)}}`];
+    if (a === -Infinity && b === Infinity) return ['all real ' + v, 'ℝ (all real numbers)'];
+    if (a === -Infinity) return [`${v} ${ib ? '≤' : '&lt;'} ${fmt(b)}`, `{${v} : ${v} ${ib ? '≤' : '&lt;'} ${fmt(b)}}`];
+    if (b === Infinity) return [`${v} ${ia ? '≥' : '&gt;'} ${fmt(a)}`, `{${v} : ${v} ${ia ? '≥' : '&gt;'} ${fmt(a)}}`];
+    return [`${fmt(a)} ${ia ? '≤' : '&lt;'} ${v} ${ib ? '≤' : '&lt;'} ${fmt(b)}`, `{${v} : ${fmt(a)} ${ia ? '≤' : '&lt;'} ${v} ${ib ? '≤' : '&lt;'} ${fmt(b)}}`];
+  };
+  const parts = ivs.map(one);
+  return { ineq: parts.map(p => p[0]).join('  or  '), set: parts.map(p => p[1]).join(' ∪ ') };
+}
+
+/* ================= questions ================= */
+const LV = { E: 'Easy', M: 'Medium', H: 'Hard', X: 'Exam-style' };
+function renderQ(q, qid, onScore) {
+  const box = h('div', { class: 'qq' + (store.d.q[qid] ? ' done' : '') });
+  box.dataset.lv = q.lv;
+  box.innerHTML = `<div class="qh"><span class="pill ${q.lv}">${LV[q.lv]}</span>${q.src ? `<span>${q.src}</span>` : ''}<span class="mk">${q.m ? `(${q.m} mark${q.m > 1 ? 's' : ''})` : ''}</span></div><div class="qt">${q.q}</div>`;
+  const fb = h('div', { class: 'fb' });
+  const sol = h('div', { class: 'sol' }, `<b>Worked solution</b>${q.s}`);
+  const solBtn = h('button', { class: 'btn ghost small' }, 'Show solution');
+  solBtn.onclick = () => { sol.classList.toggle('show'); solBtn.textContent = sol.classList.contains('show') ? 'Hide solution' : 'Show solution'; };
+  let tries = 0;
+  const win = () => { box.classList.add('done'); if (qid) { store.d.q[qid] = 1; store.save(); } onScore && onScore(q.m || 1, tries === 1); };
+  if (q.t === 'num') {
+    const fs = h('div', { class: 'fields' }); const ins = [];
+    q.f.forEach(f => { const l = h('label', {}, `<span>${f.l}</span>`); const i = h('input', { inputmode: 'text', autocomplete: 'off', placeholder: f.ph || '' }); l.appendChild(i); fs.appendChild(l); ins.push(i); });
+    const chk = h('button', { class: 'btn small' }, 'Check');
+    chk.onclick = () => {
+      tries++;
+      const vals = ins.map(i => parseAns(i.value));
+      if (vals.some(v => isNaN(v))) { fb.className = 'fb no'; fb.textContent = 'Enter a number or fraction in every box (e.g. 3, -2.5, 7/2).'; tries--; return; }
+      let ok;
+      const tol = q.tol ?? 1e-6;
+      if (q.set) { const a = vals.slice().sort((x, y) => x - y), b = q.f.map(f => f.a).sort((x, y) => x - y); ok = a.every((v, i) => Math.abs(v - b[i]) <= tol * Math.max(1, Math.abs(b[i]))); }
+      else ok = vals.every((v, i) => Math.abs(v - q.f[i].a) <= tol * Math.max(1, Math.abs(q.f[i].a)));
+      if (ok) { fb.className = 'fb ok'; fb.textContent = tries === 1 ? '✓ Correct, first time!' : '✓ Correct.'; win(); chk.disabled = true; sol.classList.add('show'); solBtn.textContent = 'Hide solution'; }
+      else { fb.className = 'fb no'; fb.innerHTML = '✗ Not quite. ' + (q.hint && tries >= 1 ? `<span class="muted">Hint: ${q.hint}</span>` : 'Try again.'); }
+    };
+    ins.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); }));
+    box.append(fs, chk, solBtn, fb, sol);
+  } else if (q.t === 'mc') {
+    const os = h('div', { class: 'opts' });
+    const order = shuffle(q.o.map((t, i) => i));
+    let done = false;
+    order.forEach(i => {
+      const b = h('button', {}, q.o[i]);
+      b.onclick = () => {
+        if (done) return; tries++;
+        if (i === q.a) { b.classList.add('right'); done = true; fb.className = 'fb ok'; fb.textContent = tries === 1 ? '✓ Correct, first time!' : '✓ Correct.'; win(); sol.classList.add('show'); solBtn.textContent = 'Hide solution'; }
+        else { b.classList.add('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ Not that one. ' + (q.hint ? `<span class="muted">Hint: ${q.hint}</span>` : ''); }
+      };
+      os.appendChild(b);
+    });
+    box.append(os, solBtn, fb, sol);
+  } else { // self-marked
+    const sm = h('div', { class: 'selfmark' }, '<span>Do it on paper, open the solution, then mark yourself:</span>');
+    let chosen = null;
+    for (let k = 0; k <= (q.m || 1); k++) {
+      const b = h('button', {}, `${k}`);
+      b.onclick = () => {
+        [...sm.querySelectorAll('button')].forEach(x => x.classList.remove('on')); b.classList.add('on');
+        const prev = chosen; chosen = k; tries = 1;
+        if (k === q.m) { box.classList.add('done'); if (qid) { store.d.q[qid] = 1; store.save(); } }
+        onScore && onScore(k, true, prev);
+      };
+      sm.appendChild(b);
+    }
+    sm.appendChild(h('span', { class: 'muted' }, `/ ${q.m}`));
+    box.append(solBtn, sol, sm);
+  }
+  return box;
+}
+
+/* worked example with step-by-step reveal */
+function renderEx(ex, i) {
+  const c = h('div', { class: 'card ex' });
+  c.innerHTML = `<h3>Worked example ${i + 1}</h3><div class="q">${ex.q}</div>`;
+  const ol = h('ol', { class: 'steps' });
+  ex.s.forEach(s => ol.appendChild(h('li', {}, s)));
+  const nxt = h('button', { class: 'btn small' }, 'Show first step');
+  const all = h('button', { class: 'btn ghost small' }, 'Show all');
+  let k = 0; const lis = [...ol.children];
+  const upd = () => { nxt.textContent = k === 0 ? 'Show first step' : (k < lis.length ? 'Next step' : 'Done ✓'); nxt.disabled = k >= lis.length; all.disabled = k >= lis.length; };
+  nxt.onclick = () => { if (k < lis.length) lis[k++].classList.add('show'); upd(); };
+  all.onclick = () => { lis.forEach(l => l.classList.add('show')); k = lis.length; upd(); };
+  c.append(ol, nxt, all);
+  if (ex.tip) c.appendChild(h('div', { class: 'small muted', style: 'margin-top:8px' }, '💡 ' + ex.tip));
+  return c;
+}
+/* ================= interactive widgets ================= */
+const W = {};
+
+/* 1.1 fractional power explorer */
+W['1.1'] = el => {
+  el.innerHTML = `<p>Pick a base and a fractional power <b>m/n</b>. Watch it turn into "root first, then power". Try 32 with 3/5, or 27 with −2/3.</p>`;
+  const row = h('div', { class: 'inrow' }); el.appendChild(row);
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => {
+    const a = A.v, m = Math.round(Mv.v), n = Math.round(Nv.v);
+    if (a <= 0 || n < 1) { out.innerHTML = 'Use a positive base and n ≥ 1.'; return; }
+    const root = Math.pow(a, 1 / n); const rootInt = Math.abs(root - Math.round(root)) < 1e-9;
+    const rootS = rootInt ? num(Math.round(root)) : num(root, 4);
+    const rootSym = n === 1 ? `${a}` : n === 2 ? S(a) : NR(n, a);
+    const am = Math.abs(m); const val = Math.pow(a, m / n);
+    let lines = [];
+    lines.push(`<div class="r big">${a}<sup>${m < 0 ? '−' : ''}${F(am, n)}</sup> ${m < 0 ? `= ${F(1, `${a}<sup>${F(am, n)}</sup>`)}` : ''}</div>`);
+    lines.push(`<div class="r">• Bottom of the fraction = <b>${n}</b> → take the ${n === 2 ? 'square' : n === 3 ? 'cube' : n + 'th'} root: ${rootSym} = <b>${rootS}</b>${rootInt && n > 1 ? `  (because ${Array(n).fill(Math.round(root)).join(' × ')} = ${a})` : ''}</div>`);
+    lines.push(`<div class="r">• Top of the fraction = <b>${am}</b> → raise to the power ${am}: (${rootS})<sup>${am}</sup> = <b>${rootInt ? num(Math.pow(Math.round(root), am)) : num(Math.pow(root, am), 4)}</b></div>`);
+    if (m < 0) lines.push(`<div class="r">• Negative power → "one over": <b>${rootInt ? fr(1, Math.pow(Math.round(root), am)) : num(val, 5)}</b></div>`);
+    lines.push(`<div class="r"><b>Answer: ${rootInt ? (m < 0 ? fr(1, Math.pow(Math.round(root), am)) : num(Math.pow(Math.round(root), am))) : num(val, 5)}</b>${rootInt ? '' : ' <span class="muted">(not a nice number – exam questions are chosen so the root is exact)</span>'}</div>`);
+    if (m === 0) lines = [`<div class="r big">${a}<sup>0</sup> = 1 <span class="muted">(anything to the power 0 is 1)</span></div>`];
+    out.innerHTML = lines.join('');
+  };
+  const A = numIn(row, 'base', 32, up), Mv = numIn(row, 'm (top)', 3, up), Nv = numIn(row, 'n (bottom)', 5, up);
+  up();
+  const why = h('div', { class: 'card tip', style: 'margin:10px 0 0' });
+  why.innerHTML = `<b>Why is a<sup>${F(1, 'n')}</sup> the n-th root?</b> Adding powers: ${P('9', F(1, 2))} × ${P('9', F(1, 2))} = 9<sup>½ + ½</sup> = 9<sup>1</sup> = 9. So ${P('9', F(1, 2))} is the number that times itself gives 9 → that's ${S(9)} = 3. Three copies of ${P('8', F(1, 3))} multiply to 8, so ${P('8', F(1, 3))} = ${CR(8)} = 2.`;
+  el.appendChild(why);
+};
+
+/* 1.2 surd simplifier + rationaliser */
+W['1.2'] = el => {
+  el.innerHTML = `<h3>Tool 1 – simplify √N</h3>`;
+  const r1 = h('div', { class: 'inrow' }); el.appendChild(r1);
+  const o1 = h('div', { class: 'out' }); el.appendChild(o1);
+  const up1 = () => {
+    const N = Math.round(Nn.v); if (N < 1) { o1.innerHTML = 'N must be a positive whole number'; return; }
+    const [k, m] = sqrtSimp(N);
+    o1.innerHTML = k === 1 ? `${S(N)} has no square factor bigger than 1, so it is already simplest.` :
+      `Largest square factor of ${N} is <b>${k * k}</b> (= ${k}²).<br>${S(N)} = ${S(`${k * k} × ${m}`)} = ${S(k * k)} × ${S(m)} = <b>${m === 1 ? k : k + S(m)}</b>`;
+  };
+  const Nn = numIn(r1, '√', 180, up1); up1();
+  el.appendChild(h('h3', {}, 'Tool 2 – rationalise (a + b√n) / (c + d√n)'));
+  const r2 = h('div', { class: 'inrow' }); el.appendChild(r2);
+  const o2 = h('div', { class: 'out' }); el.appendChild(o2);
+  const ex = (a, b, n) => { // html of a + b√n
+    let s = '';
+    if (a !== 0) s += minus(String(a));
+    if (b !== 0) { const bb = Math.abs(b) === 1 ? '' : Math.abs(b); s += (s ? (b < 0 ? ' − ' : ' + ') : (b < 0 ? '−' : '')) + bb + S(n); }
+    return s || '0';
+  };
+  const up2 = () => {
+    const a = Math.round(a_.v), b = Math.round(b_.v), c = Math.round(c_.v), d = Math.round(d_.v), n = Math.round(n_.v);
+    if (n < 2) { o2.innerHTML = 'n must be 2 or more'; return; }
+    const [kk, mm] = sqrtSimp(n); if (kk > 1) { o2.innerHTML = `Simplify √${n} first (= ${kk}√${mm}), then use n = ${mm}.`; return; }
+    const D = c * c - d * d * n;
+    if (c === 0 && d === 0) { o2.innerHTML = 'Denominator is 0!'; return; }
+    if (D === 0) { o2.innerHTML = 'That denominator is 0 – pick different numbers.'; return; }
+    const top = ex(a, b, n), bot = ex(c, d, n);
+    let L = [`<div class="r big">${F(top, bot)}</div>`];
+    if (d === 0) {
+      L.push(`<div class="r">No surd on the bottom – just divide each term by ${c}: <b>${fr(a, c)}${b ? (b * c < 0 ? ' − ' : ' + ') + (Math.abs(b) === Math.abs(c) ? '' : fr(Math.abs(b), Math.abs(c))) + S(n) : ''}</b></div>`);
+      o2.innerHTML = L.join(''); return;
+    }
+    const conj = ex(c, -d, n);
+    const st = v => v === 0 ? ' + 0' : (v < 0 ? ' − ' : ' + ') + (Math.abs(v) === 1 ? '' : Math.abs(v)) + S(n);
+    const p = a * c - b * d * n, q = b * c - a * d;
+    L.push(`<div class="r">① Conjugate of the bottom (flip the middle sign): <b>${conj}</b>. Multiply top <i>and</i> bottom by it.</div>`);
+    L.push(`<div class="r">② Bottom: (${bot})(${conj}) = ${c}² − (${Math.abs(d) === 1 ? '' : Math.abs(d)}${S(n)})² = ${c * c} − ${d * d * n} = <b>${minus(String(D))}</b>  ← no surd left</div>`);
+    L.push(`<div class="r">③ Top: (${top})(${conj}) = ${minus(String(a * c))}${st(-a * d)}${st(b * c)}${sgn(-b * d * n)} = <b>${ex(p, q, n)}</b><br><span class="muted small">(every term × every term; ${S(n)} × ${S(n)} = ${n})</span></div>`);
+    const pS = fr(p, D), qAbs = fr(Math.abs(q), Math.abs(D));
+    const qNeg = (q / D) < 0;
+    L.push(`<div class="r">④ Divide both parts by ${minus(String(D))}: <b class="big">${q === 0 ? pS : (p === 0 ? (qNeg ? '−' : '') : pS + (qNeg ? ' − ' : ' + ')) + (Math.abs(q / D) === 1 ? '' : qAbs) + S(n)}</b></div>`);
+    o2.innerHTML = L.join('');
+  };
+  const a_ = numIn(r2, 'a', 1, up2), b_ = numIn(r2, 'b', 1, up2), c_ = numIn(r2, 'c', 2, up2), d_ = numIn(r2, 'd', -1, up2), n_ = numIn(r2, 'n', 3, up2);
+  up2();
+};
+
+/* shared: quadratic description */
+function quadInfo(a, b, c) {
+  // supports a multiple of 0.5 and integer b, c
+  const A2 = Math.round(a * 2), B2 = Math.round(b * 2), C2 = Math.round(c * 2);
+  const exact = Math.abs(A2 - a * 2) < 1e-9 && Math.abs(B2 - b * 2) < 1e-9 && Math.abs(C2 - c * 2) < 1e-9;
+  const D = b * b - 4 * a * c;
+  const xv = -b / (2 * a), yv = c - b * b / (4 * a);
+  const R = exact ? qroots(A2, B2, C2) : null;
+  return {
+    D, xv, yv,
+    xvS: exact ? fr(-B2, 2 * A2) : num(xv, 2), yvS: exact ? fr(4 * A2 * C2 - B2 * B2, 8 * A2) : num(yv, 2),
+    roots: R ? R.s : [], rootv: R ? R.v : [], nroots: D > 1e-12 ? 2 : (Math.abs(D) < 1e-12 ? 1 : 0)
+  };
+}
+
+/* 1.3 quadratic explorer */
+W['1.3'] = el => {
+  el.innerHTML = `<p>Drag the sliders. Watch how <b>a</b> flips the shape, <b>c</b> moves the y-intercept, and <b>b</b> slides the vertex.</p>`;
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const tg = h('div', { class: 'inrow' }); el.appendChild(tg);
+  const p = new Plot(el, { xmin: -10, xmax: 10, ymin: -15, ymax: 15 });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const a = slider(ct, 'a', -3, 3, .5, 1, up), b = slider(ct, 'b', -10, 10, 1, -2, up), c = slider(ct, 'c', -12, 12, 1, -8, up);
+  const sym = checkIn(tg, 'line of symmetry', true, up);
+  p.render = p => {
+    p.axes();
+    const A = a.v || 1e-9, B = b.v, C = c.v;
+    if (a.v === 0) { p.fn(x => B * x + C, p.col.c1); out.innerHTML = 'a = 0 makes it a straight line, not a quadratic!'; return; }
+    const I = quadInfo(A, B, C);
+    if (sym.v) p.vline(I.xv, p.col.c4, { dash: 1, w: 1.5 });
+    p.fn(x => A * x * x + B * x + C, p.col.c1);
+    p.pt(0, C, p.col.c2, `(0, ${num(C)})`);
+    I.rootv.forEach((r, i) => p.pt(r, 0, p.col.c3, `(${num(r, 2)}, 0)`, { below: 1 }));
+    p.pt(I.xv, I.yv, p.col.c4, `${A > 0 ? 'min' : 'max'} (${num(I.xv, 2)}, ${num(I.yv, 2)})`);
+    out.innerHTML = `<div class="r"><b>y = ${poly([A, B, C])}</b></div>
+      <div class="r">Shape: ${A > 0 ? '∪ (a &gt; 0) → minimum point' : '∩ (a &lt; 0) → maximum point'}</div>
+      <div class="r">y-intercept: <b>(0, ${num(C)})</b> – just the constant c</div>
+      <div class="r">x-intercepts (roots): ${I.nroots === 0 ? '<b>none</b> – the curve never meets the x-axis' : I.roots.map(s => `<b>x = ${s}</b>`).join(', ')}${I.nroots === 1 ? ' (touches – repeated root)' : ''}</div>
+      <div class="r">Turning point: <b>(${I.xvS}, ${I.yvS})</b>, line of symmetry <b>x = ${I.xvS}</b></div>
+      <div class="r">Discriminant b² − 4ac = ${num(I.D)} → ${I.D > 0 ? '2 roots' : I.D === 0 ? '1 repeated root' : 'no real roots'}</div>`;
+  };
+};
+
+/* 1.4 discriminant: line vs parabola */
+W['1.4'] = el => {
+  el.innerHTML = `<p>A line meets a curve where their y's are equal. Substitute → one quadratic → the discriminant tells you how many meeting points. Drag <b>k</b> until the line just touches, or press the button.</p>`;
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -8, xmax: 8, ymin: -10, ymax: 14 });
+  const bt = h('div', {}); el.appendChild(bt);
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const a = slider(ct, 'curve a', -2, 2, .5, 1, up), b = slider(ct, 'curve b', -6, 6, 1, -2, up), c = slider(ct, 'curve c', -6, 6, 1, 1, up);
+  const m = slider(ct, 'line gradient m', -6, 6, .5, 1, up), k = slider(ct, 'line intercept k', -10, 12, .01, -2, up, v => num(v, 2));
+  const tb = h('button', { class: 'btn small' }, 'Make the line a tangent'); bt.appendChild(tb);
+  tb.onclick = () => { if (!a.v) return; const kk = c.v - (b.v - m.v) ** 2 / (4 * a.v); k.v = kk; up(); };
+  p.render = p => {
+    p.axes();
+    const A = a.v, B = b.v, C = c.v, Mm = m.v, K = k.v;
+    if (!A) { out.innerHTML = 'Curve a = 0 is a line – pick a ≠ 0'; return; }
+    p.fn(x => A * x * x + B * x + C, p.col.c1); p.fn(x => Mm * x + K, p.col.c2);
+    const qa = A, qb = B - Mm, qc = C - K; const D = qb * qb - 4 * qa * qc;
+    const tan = Math.abs(D) < 0.02;
+    let xs = [];
+    if (tan) xs = [-qb / (2 * qa)]; else if (D > 0) xs = [(-qb - Math.sqrt(D)) / (2 * qa), (-qb + Math.sqrt(D)) / (2 * qa)];
+    xs.forEach(x => p.pt(x, Mm * x + K, tan ? p.col.c4 : p.col.c3, `(${num(x, 2)}, ${num(Mm * x + K, 2)})`));
+    out.innerHTML = `<div class="r">Curve <b style="color:var(--c1)">y = ${poly([A, B, C])}</b>, line <b style="color:var(--c2)">y = ${poly([Mm, K], 'x', v => num(v, 2))}</b></div>
+     <div class="r">Set equal and rearrange to = 0: <b>${poly([qa, qb, qc], 'x', v => num(v, 2))} = 0</b></div>
+     <div class="r">b² − 4ac = (${num(qb, 2)})² − 4(${num(qa, 2)})(${num(qc, 2)}) = <b>${num(tan ? 0 : D, 2)}</b></div>
+     <div class="r big">${tan ? '<span style="color:var(--c4)"><b>= 0 → tangent: touches at exactly 1 point</b></span>' : D > 0 ? '<span class="good">&gt; 0 → crosses at 2 points</span>' : '<span class="badc">&lt; 0 → no intersection</span>'}</div>`;
+  };
+};
+
+/* 1.5 completing the square stepper */
+W['1.5'] = el => {
+  el.innerHTML = `<p>Type any quadratic <b>ax² + bx + c</b> (whole numbers) and get every line of working, plus the graph with its turning point.</p>`;
+  const row = h('div', { class: 'inrow' }); el.appendChild(row);
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const p = new Plot(el, { xmin: -10, xmax: 10, ymin: -15, ymax: 15, height: 280 });
+  const up = () => {
+    const a = Math.round(A.v), b = Math.round(B.v), c = Math.round(C.v);
+    if (!a) { out.innerHTML = 'a cannot be 0'; return; }
+    const pS = fr(b, 2 * a), qS = fr(4 * a * c - b * b, 4 * a);
+    const pv = b / (2 * a), qv = c - b * b / (4 * a);
+    const L = [`<div class="r big"><b>${poly([a, b, c])}</b></div>`];
+    const xp = (sgnv, html) => sgnv === 0 ? 'x' : `x ${sgnv < 0 ? '−' : '+'} ${html}`;
+    const hb = fr(Math.abs(b), Math.abs(2 * a)); // |b/2a|
+    if (a === 1) {
+      L.push(`<div class="r">① Halve the x-coefficient: ${fr(b, 1)} ÷ 2 = <b>${pS}</b></div>`);
+      L.push(`<div class="r">② Write (${xp(pv, hb)})² and subtract the square of that number: (${xp(pv, hb)})² − (${pS})²${sgn(c)}</div>`);
+    } else {
+      L.push(`<div class="r">① Take a = ${a} out of the x² and x terms only: ${a}[x²${b ? (b * a < 0 ? ' − ' : ' + ') + fr(Math.abs(b), Math.abs(a)) + 'x' : ''}]${sgn(c)}</div>`);
+      L.push(`<div class="r">② Inside the bracket, halve the x-coefficient: <b>${pS}</b> → ${a}[(${xp(pv, hb)})² − (${pS})²]${sgn(c)}</div>`);
+      L.push(`<div class="r">③ Multiply out the big bracket: ${a}(${xp(pv, hb)})² − ${fr(b * b, Math.abs(4 * a))}${a < 0 ? ' (careful: − × − = +)' : ''}${sgn(c)}</div>`);
+    }
+    const qTxt = qv === 0 ? '' : (qv < 0 ? ' − ' : ' + ') + fr(Math.abs(4 * a * c - b * b), Math.abs(4 * a));
+    L.push(`<div class="r big">✅ <b>${a === 1 ? '' : a === -1 ? '−' : a}(${xp(pv, hb)})²${qTxt}</b></div>`);
+    if (a < 0) L.push(`<div class="r muted small">Same thing in the "a − b(x + c)²" form: ${qS} − ${a === -1 ? '' : -a}(${xp(pv, hb)})²</div>`);
+    L.push(`<div class="r">Turning point: <b>(${fr(-b, 2 * a)}, ${qS})</b> – it's a <b>${a > 0 ? 'minimum' : 'maximum'}</b>. Line of symmetry x = ${fr(-b, 2 * a)}. y-intercept (0, ${c}).</div>`);
+    L.push(`<div class="r small muted">Trick: the x-coordinate is the <i>opposite sign</i> of the number in the bracket; the y-coordinate is the number on the end.</div>`);
+    out.innerHTML = L.join('');
+    p.render = p => { p.axes(); p.fn(x => a * x * x + b * x + c, p.col.c1); p.vline(-pv, p.col.c4, { dash: 1, w: 1.4 }); p.pt(-pv, qv, p.col.c4, `(${num(-pv, 2)}, ${num(qv, 2)})`); p.pt(0, c, p.col.c2, `(0, ${c})`); };
+    p.draw();
+  };
+  const A = numIn(row, 'a', 3, up), B = numIn(row, 'b', 12, up), C = numIn(row, 'c', 13, up);
+  up();
+};
+
+/* 1.6 simultaneous equations */
+W['1.6'] = el => {
+  el.innerHTML = `<p>Solutions of simultaneous equations = <b>where the graphs meet</b>. Pick a curve, move the line, and see the equation you'd get after substituting.</p>`;
+  const r = h('div', { class: 'inrow' }); el.appendChild(r);
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -8, xmax: 8, ymin: -8, ymax: 8, square: true });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const type = selIn(r, 'curve', [['par', 'parabola y = ax² + bx + c'], ['cir', 'circle x² + y² = r²']], 'par', up);
+  const a = slider(ct, 'a', -2, 2, .5, 1, up), b = slider(ct, 'b', -5, 5, 1, 0, up), c = slider(ct, 'c', -6, 6, 1, -4, up), rr = slider(ct, 'r (circle)', 1, 7, 1, 5, up);
+  const m = slider(ct, 'line gradient m', -4, 4, .5, 1, up), k = slider(ct, 'line intercept k', -6, 6, 1, 1, up);
+  p.render = p => {
+    p.axes();
+    const M = m.v, K = k.v; let qa, qb, qc, curveTxt;
+    if (type.v === 'par') {
+      const A = a.v, B = b.v, C = c.v; p.fn(x => A * x * x + B * x + C, p.col.c1);
+      qa = A; qb = B - M; qc = C - K; curveTxt = `y = ${poly([A, B, C])}`;
+    } else {
+      const R = rr.v; p.ellipse(0, 0, R, p.col.c1);
+      qa = 1 + M * M; qb = 2 * M * K; qc = K * K - R * R; curveTxt = `x² + y² = ${R * R}`;
+    }
+    p.fn(x => M * x + K, p.col.c2);
+    let xs = []; const D = qb * qb - 4 * qa * qc;
+    if (Math.abs(qa) < 1e-12) { if (qb) xs = [-qc / qb]; }
+    else if (Math.abs(D) < 1e-9) xs = [-qb / (2 * qa)]; else if (D > 0) xs = [(-qb - Math.sqrt(D)) / (2 * qa), (-qb + Math.sqrt(D)) / (2 * qa)];
+    xs.forEach((x, i) => p.pt(x, M * x + K, p.col.c3, `${'PQ'[i]}(${num(x, 2)}, ${num(M * x + K, 2)})`));
+    const subTxt = type.v === 'par' ? `${poly([M, K])} = ${poly([a.v, b.v, c.v])}` : `x² + (${poly([M, K])})² = ${rr.v * rr.v}`;
+    out.innerHTML = `<div class="r">Curve: <b style="color:var(--c1)">${curveTxt}</b>  Line: <b style="color:var(--c2)">y = ${poly([M, K])}</b></div>
+      <div class="r">① Substitute the line into the curve: ${subTxt}</div>
+      <div class="r">② Rearrange to = 0: <b>${poly([qa, qb, qc])} = 0</b></div>
+      <div class="r">③ Solve → ${xs.length ? xs.map(x => 'x = ' + num(x, 2)).join(', ') : 'no real solutions (b² − 4ac &lt; 0)'}</div>
+      ${xs.length ? `<div class="r">④ Put each x back into the <b>line</b> to get y → ${xs.map(x => `(${num(x, 2)}, ${num(M * x + K, 2)})`).join(' and ')}</div>` : ''}
+      <div class="r muted small">${xs.length === 2 ? '2 solutions = 2 crossing points' : xs.length === 1 ? '1 solution = the line is a tangent' : 'The graphs never meet.'}</div>`;
+  };
+};
+
+/* 1.7 inequalities graphically */
+W['1.7'] = el => {
+  el.innerHTML = `<p><b>f(x) &gt; g(x)</b> means "where is the f-curve <i>above</i> the g-line?" Change the sign and watch the highlighted x-values on the x-axis.</p>`;
+  const r = h('div', { class: 'inrow' }); el.appendChild(r);
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -8, xmax: 8, ymin: -10, ymax: 12 });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const ft = selIn(r, 'f(x)', [['q', 'ax² + bx + c'], ['r', 'k / x']], 'q', up);
+  const sg = selIn(r, 'f(x)', [['>', '&gt;'], ['>=', '≥'], ['<', '&lt;'], ['<=', '≤']], '<', up);
+  r.appendChild(h('span', {}, 'g(x) = mx + n'));
+  const a = slider(ct, 'a', -2, 2, .5, 1, up), b = slider(ct, 'b', -5, 5, 1, -1, up), c = slider(ct, 'c', -8, 8, 1, -6, up), kk = slider(ct, 'k (for k/x)', -6, 6, 1, 3, up);
+  const m = slider(ct, 'm', -3, 3, .5, 1, up), n = slider(ct, 'n', -6, 8, 1, 2, up);
+  p.render = p => {
+    const f = ft.v === 'q' ? (x => a.v * x * x + b.v * x + c.v) : (x => x === 0 ? NaN : kk.v / x);
+    const g = x => m.v * x + n.v;
+    const ivs = solveIneq(x => f(x) - g(x), sg.v, p.xmin, p.xmax);
+    p.shade((x, y) => { const fx = f(x), gx = g(x); return isFinite(fx) && cmp(fx, sg.v, gx) && ((y >= Math.min(fx, gx) && y <= Math.max(fx, gx))); }, p.col.c3, .16);
+    p.axes();
+    if (ft.v === 'r') { p.vline(0, p.col.mute, { dash: 1, w: 1 }); }
+    p.fn(f, p.col.c1); p.fn(g, p.col.c2);
+    p.xband(ivs.map(v => [v[0], v[1]]), p.col.c3);
+    ivs.forEach(v => { [0, 1].forEach(i => { const x = v[i]; if (isFinite(x) && x > p.xmin + .01 && x < p.xmax - .01 && isFinite(f(x))) p.pt(x, f(x), p.col.c4, num(x, 2), { r: 4 }); }); });
+    const T = ivText(ivs);
+    const fTxt = ft.v === 'q' ? poly([a.v, b.v, c.v]) : F(kk.v, 'x');
+    out.innerHTML = `<div class="r">Solve <b><span style="color:var(--c1)">${fTxt}</span> ${signTxt(sg.v)} <span style="color:var(--c2)">${poly([m.v, n.v])}</span></b></div>
+      <div class="r">① Find where they meet (critical values) → orange points</div>
+      <div class="r">② Read off where the blue curve is ${sg.v[0] === '>' ? 'ABOVE' : 'BELOW'} the pink line → green on the x-axis</div>
+      <div class="r big">Answer: <b>${T.ineq}</b></div><div class="r">Set notation: ${T.set}</div>
+      ${ft.v === 'r' ? '<div class="r small muted">Note: x = 0 is never included – k/x doesn\'t exist there (vertical asymptote).</div>' : ''}
+      <div class="r small muted">Values are to 2 d.p. here – in the exam you find them exactly with algebra.</div>`;
+  };
+};
+
+/* 1.8 regions builder + challenge */
+W['1.8'] = el => {
+  el.innerHTML = `<p>Turn each boundary on with an inequality sign. The region that satisfies <b>all</b> of them is shaded. Strict (&lt;, &gt;) = <b>dashed</b> line; ≤, ≥ = <b>solid</b>. Tap the graph to test a point.</p>`;
+  const r = h('div', { class: 'inrow' }); el.appendChild(r);
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -6, xmax: 6, ymin: -8, ymax: 10, square: true });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const bt = h('div', {}); el.prepend(bt);
+  const up = () => p.draw();
+  const s1 = selIn(r, 'y', SIGNS, '>=', up); r.appendChild(h('span', { style: 'color:var(--c1);font-weight:700' }, 'curve'));
+  const s2 = selIn(r, 'y', SIGNS, '<', up); r.appendChild(h('span', { style: 'color:var(--c2);font-weight:700' }, 'line'));
+  const s3 = selIn(r, 'y', SIGNS, 'off', up); r.appendChild(h('span', {}, '0'));
+  const s4 = selIn(r, 'x', SIGNS, 'off', up); r.appendChild(h('span', { style: 'color:var(--c4);font-weight:700' }, 'p'));
+  const a = slider(ct, 'curve a', -2, 2, .5, 1, up), c = slider(ct, 'curve c', -6, 6, 1, -4, up);
+  const m = slider(ct, 'line m', -3, 3, .5, 1, up), k = slider(ct, 'line k', -6, 6, 1, 2, up), pp = slider(ct, 'vertical p', -5, 5, .5, 1, up);
+  let tap = null, target = null;
+  const F1 = x => a.v * x * x + c.v, F2 = x => m.v * x + k.v;
+  const ok = (sel, x, y) => {
+    const [s1v, s2v, s3v, s4v] = sel;
+    return (s1v === 'off' || cmp(y, s1v, F1(x))) && (s2v === 'off' || cmp(y, s2v, F2(x))) && (s3v === 'off' || cmp(y, s3v, 0)) && (s4v === 'off' || cmp(x, s4v, pp.v));
+  };
+  p.onTap = (x, y) => { tap = [x, y]; up(); };
+  const chal = h('button', { class: 'btn small' }, '🎯 Challenge: match a mystery region'); bt.appendChild(chal);
+  const chk = h('button', { class: 'btn ghost small', style: 'display:none' }, 'Check my answer'); bt.appendChild(chk);
+  chal.onclick = () => {
+    const opts = ['<', '<=', '>', '>='];
+    target = [pick(opts), pick(opts), pick(['off', '>', '>=', '<']), 'off'];
+    a.v = pick([1, -1, .5, -.5]); c.v = a.v > 0 ? rnd(-5, -2) : rnd(3, 6); m.v = pick([-1, 1, .5, 2, -2]); k.v = rnd(-2, 3);
+    s1.v = 'off'; s2.v = 'off'; s3.v = 'off'; s4.v = 'off'; chk.style.display = ''; up();
+  };
+  chk.onclick = () => {
+    const mine = [s1.v, s2.v, s3.v, s4.v]; const good = mine.every((v, i) => v === target[i]);
+    out.insertAdjacentHTML('afterbegin', `<div class="r ${good ? 'good' : 'badc'}">${good ? '✓ Perfect match – signs AND dashed/solid lines correct!' : '✗ Not yet – compare your shading and line styles with the grey target.'}</div>`);
+    if (good) { target = null; chk.style.display = 'none'; setTimeout(up, 1500); }
+  };
+  p.render = p => {
+    const sel = [s1.v, s2.v, s3.v, s4.v];
+    if (target) p.shade((x, y) => ok(target, x, y), p.col.mute, .22, 4);
+    if (sel.some(v => v !== 'off')) p.shade((x, y) => ok(sel, x, y), p.col.c3, .28);
+    p.axes();
+    const st = sv => ({ dash: sv === '<' || sv === '>' });
+    const shownSel = target ? target : sel;
+    p.fn(F1, p.col.c1, st(target ? target[0] : s1.v)); p.fn(F2, p.col.c2, st(target ? target[1] : s2.v));
+    if ((target ? target[3] : s4.v) !== 'off') p.vline(pp.v, p.col.c4, st(target ? target[3] : s4.v));
+    if (tap) p.pt(tap[0], tap[1], p.col.ink, `(${num(tap[0], 1)}, ${num(tap[1], 1)})`);
+    const L = [];
+    if (target) L.push(`<div class="r"><b>Mystery region in grey.</b> Its boundary lines show dashed/solid. Choose signs so your green shading matches exactly, then press Check.</div>`);
+    const lines = [];
+    if (s1.v !== 'off') lines.push(`y ${signTxt(s1.v)} ${poly([a.v, 0, c.v])}`);
+    if (s2.v !== 'off') lines.push(`y ${signTxt(s2.v)} ${poly([m.v, k.v])}`);
+    if (s3.v !== 'off') lines.push(`y ${signTxt(s3.v)} 0`);
+    if (s4.v !== 'off') lines.push(`x ${signTxt(s4.v)} ${num(pp.v)}`);
+    L.push(`<div class="r">Your region: <b>${lines.length ? lines.join(',&nbsp;&nbsp; ') : '(turn a boundary on)'}</b></div>`);
+    L.push(`<div class="r small">Curve: <span style="color:var(--c1)">y = ${poly([a.v, 0, c.v])}</span> · Line: <span style="color:var(--c2)">y = ${poly([m.v, k.v])}</span> · y &gt; … = above, y &lt; … = below</div>`);
+    if (tap) {
+      const [x, y] = tap;
+      const t = [];
+      if (s1.v !== 'off') t.push(`y ${signTxt(s1.v)} curve: ${num(y, 1)} ${signTxt(s1.v)} ${num(F1(x), 1)}? ${cmp(y, s1.v, F1(x)) ? '✓' : '✗'}`);
+      if (s2.v !== 'off') t.push(`y ${signTxt(s2.v)} line: ${num(y, 1)} ${signTxt(s2.v)} ${num(F2(x), 1)}? ${cmp(y, s2.v, F2(x)) ? '✓' : '✗'}`);
+      if (s3.v !== 'off') t.push(`y ${signTxt(s3.v)} 0? ${cmp(y, s3.v, 0) ? '✓' : '✗'}`);
+      if (s4.v !== 'off') t.push(`x ${signTxt(s4.v)} ${num(pp.v)}? ${cmp(x, s4.v, pp.v) ? '✓' : '✗'}`);
+      L.push(`<div class="r small">Test point (${num(x, 1)}, ${num(y, 1)}): ${t.join(' · ') || '—'}</div>`);
+    }
+    out.innerHTML = L.join('');
+  };
+};
+
+/* 1.9 quadratic inequality solver */
+W['1.9'] = el => {
+  el.innerHTML = `<p>Enter any quadratic inequality (whole numbers). You'll get the critical values (exact, surds included), the sketch, and the answer in both forms.</p>`;
+  const row = h('div', { class: 'inrow' }); el.appendChild(row);
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const p = new Plot(el, { xmin: -10, xmax: 10, ymin: -15, ymax: 15, height: 280 });
+  const up = () => {
+    const a = Math.round(A.v), b = Math.round(B.v), c = Math.round(C.v), s = sg.v;
+    if (!a) { out.innerHTML = 'a ≠ 0 please'; return; }
+    const R = qroots(a, b, c); const f = x => a * x * x + b * x + c;
+    const ivs = solveIneq(f, s, -1e4, 1e4, 20000);
+    const L = [`<div class="r big"><b>${poly([a, b, c])} ${signTxt(s)} 0</b></div>`];
+    const above = s[0] === '>', incl = s.length === 2;
+    if (R.n === 2) {
+      const [s1, s2] = R.s;
+      L.push(`<div class="r">① Critical values: solve ${poly([a, b, c])} = 0 → <b>x = ${s1}</b> and <b>x = ${s2}</b>${R.pm ? ` <span class="muted">(x = ${R.pm})</span>` : ''}</div>`);
+      L.push(`<div class="r">② Sketch: ${a > 0 ? '∪ shape' : '∩ shape'} crossing the x-axis at those values.</div>`);
+      const outside = (above === (a > 0));
+      L.push(`<div class="r">③ We want the curve ${above ? 'ABOVE' : 'BELOW'} the x-axis → that's the <b>${outside ? 'outside' : 'inside'}</b> region.</div>`);
+      const lt = incl ? '≤' : '&lt;', gt = incl ? '≥' : '&gt;';
+      L.push(outside ? `<div class="r big">✅ <b>x ${lt} ${s1}  or  x ${gt} ${s2}</b></div><div class="r">Set notation: {x : x ${lt} ${s1}} ∪ {x : x ${gt} ${s2}}</div><div class="r small muted">Two separate pieces → write "or". Never write "${s2} ${lt} x ${lt} ${s1}"!</div>`
+        : `<div class="r big">✅ <b>${s1} ${lt} x ${lt} ${s2}</b></div><div class="r">Set notation: {x : ${s1} ${lt} x ${lt} ${s2}}</div>`);
+    } else if (R.n === 1) {
+      L.push(`<div class="r">① b² − 4ac = 0 → one repeated root x = ${R.s[0]}; the curve <b>touches</b> the x-axis.</div>`);
+      L.push(`<div class="r big">✅ <b>${ivText(ivs, 'x', nice).ineq}</b></div>`);
+    } else {
+      L.push(`<div class="r">① b² − 4ac = ${R.D} &lt; 0 → no critical values. The curve is entirely ${a > 0 ? 'above' : 'below'} the x-axis.</div>`);
+      L.push(`<div class="r big">✅ <b>${ivs.length ? 'true for all real x' : 'no real values of x'}</b></div>`);
+    }
+    out.innerHTML = L.join('');
+    p.render = p => { p.axes(); p.fn(f, p.col.c1); p.xband(ivs.map(v => [v[0], v[1]]), p.col.c3); R.v.forEach(x => p.pt(x, 0, p.col.c4, num(x, 2), { below: 1 })); };
+    p.draw();
+  };
+  const A = numIn(row, 'a', 1, up), B = numIn(row, 'b', -5, up), C = numIn(row, 'c', -14, up);
+  const sg = selIn(row, '', [['>', '&gt; 0'], ['>=', '≥ 0'], ['<', '&lt; 0'], ['<=', '≤ 0']], '>=', up);
+  up();
+};
+
+/* polynomial multiply (highest first) */
+function pmul(p, q) { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => r[i + j] += a * b)); return r; }
+const pev = (p, x) => p.reduce((s, c) => s * x + c, 0);
+
+/* 1.10 expansion grid */
+W['1.10'] = el => {
+  el.innerHTML = `<p>Expand brackets with the <b>grid method</b> – every term times every term, then collect. Each bracket is (px + q).</p>`;
+  const rows = [h('div', { class: 'inrow' }), h('div', { class: 'inrow' }), h('div', { class: 'inrow' })];
+  rows.forEach(r => el.appendChild(r));
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const p = new Plot(el, { xmin: -6, xmax: 6, ymin: -20, ymax: 20, height: 280 });
+  const tm = (c, pw) => pw === 0 ? num(c) : `${c === 1 ? '' : c === -1 ? '−' : num(c)}x${pw > 1 ? `<sup>${pw}</sup>` : ''}`;
+  const gridT = (P1, P2) => {
+    const d1 = P1.length - 1, d2 = P2.length - 1;
+    let s = '<table class="grid"><tr><th>×</th>' + P2.map((c, j) => `<th>${tm(c, d2 - j)}</th>`).join('') + '</tr>';
+    P1.forEach((a, i) => { s += `<tr><th>${tm(a, d1 - i)}</th>` + P2.map((b, j) => `<td>${a * b === 0 ? '0' : tm(a * b, d1 - i + d2 - j)}</td>`).join('') + '</tr>'; });
+    return s + '</table>';
+  };
+  const up = () => {
+    const B1 = [Math.round(p1.v), Math.round(q1.v)], B2 = [Math.round(p2.v), Math.round(q2.v)], B3 = [Math.round(p3.v), Math.round(q3.v)];
+    const br = B => `(${poly(B)})`;
+    const Q = pmul(B1, B2);
+    let L = [`<div class="r"><b>${br(B1)}${br(B2)}${use3.v ? br(B3) : ''}</b></div>`, `<div class="r">Step 1: ${br(B1)}${br(B2)}</div>`, gridT(B1, B2), `<div class="r">Collect the middle terms → <b>${poly(Q)}</b></div>`];
+    let R = Q;
+    if (use3.v) { R = pmul(Q, B3); L.push(`<div class="r">Step 2: (${poly(Q)})${br(B3)}</div>`, gridT(Q, B3), `<div class="r">Collect like terms (same power of x) → <b class="big">${poly(R)}</b></div>`); }
+    const roots = [B1, B2].concat(use3.v ? [B3] : []).filter(B => B[0]).map(B => -B[1] / B[0]);
+    L.push(`<div class="r small muted">Roots (where each bracket = 0): ${roots.map(r => nice(r)).join(', ')} – marked on the graph.</div>`);
+    out.innerHTML = L.join('');
+    p.render = p => { p.axes(); p.fn(x => pev(R, x), p.col.c1); roots.forEach(r => p.pt(r, 0, p.col.c3, plainNice(r), { below: 1 })); p.pt(0, pev(R, 0), p.col.c2, `(0, ${num(pev(R, 0))})`); };
+    p.draw();
+  };
+  rows[0].appendChild(h('b', {}, 'Bracket 1')); const p1 = numIn(rows[0], 'p', 2, up, '60px'), q1 = numIn(rows[0], 'q', -1, up, '60px');
+  rows[1].appendChild(h('b', {}, 'Bracket 2')); const p2 = numIn(rows[1], 'p', 1, up, '60px'), q2 = numIn(rows[1], 'q', 3, up, '60px');
+  const use3 = checkIn(rows[2], 'Bracket 3', true, up); const p3 = numIn(rows[2], 'p', 1, up, '60px'), q3 = numIn(rows[2], 'q', -2, up, '60px');
+  up();
+};
+
+/* 1.11 curve sketcher */
+W['1.11'] = el => {
+  el.innerHTML = `<p>Explore the three P1 graph families. Try making two cubic roots equal, and watch the curve <b>touch</b> instead of cross. Add a line to count intersections (= number of solutions).</p>`;
+  const r = h('div', { class: 'inrow' }); el.appendChild(r);
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -6, xmax: 6, ymin: -12, ymax: 12 });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const t = selIn(r, 'type', [['cub', 'cubic y = a(x − p)(x − q)(x − r)'], ['rec', 'y = k/x + c'], ['rec2', 'y = k/x² + c']], 'cub', up);
+  const ln = checkIn(r, 'add line y = mx + n', false, up);
+  const a = slider(ct, 'a', -2, 2, .5, 1, up), P_ = slider(ct, 'p', -5, 5, .5, -1, up), Q_ = slider(ct, 'q', -5, 5, .5, 2, up), R_ = slider(ct, 'r', -5, 5, .5, 2, up);
+  const k = slider(ct, 'k', -6, 6, 1, 1, up), c = slider(ct, 'c', -9, 9, 1, -4, up);
+  const m = slider(ct, 'line m', -4, 4, .5, 0, up), n = slider(ct, 'line n', -8, 8, 1, 2, up);
+  p.render = p => {
+    p.axes();
+    let f, L = [];
+    if (t.v === 'cub') {
+      const A = a.v || .5, ps = [P_.v, Q_.v, R_.v];
+      f = x => A * (x - ps[0]) * (x - ps[1]) * (x - ps[2]);
+      p.fn(f, p.col.c1);
+      const uniq = [...new Set(ps)];
+      uniq.forEach(r0 => { const mult = ps.filter(x => x === r0).length; p.pt(r0, 0, p.col.c3, `${num(r0)}${mult === 2 ? ' touches' : mult === 3 ? ' (triple)' : ''}`, { below: 1 }); });
+      p.pt(0, f(0), p.col.c2, `(0, ${num(f(0), 2)})`);
+      const br = v => v === 0 ? 'x' : `(x ${v < 0 ? '+' : '−'} ${num(Math.abs(v))})`;
+      L.push(`<div class="r"><b>y = ${A === 1 ? '' : A === -1 ? '−' : num(A)}${ps.map(br).join('')}</b></div>`);
+      L.push(`<div class="r">Shape: ${A > 0 ? 'positive cubic → starts bottom-left, ends top-right ↗' : 'negative cubic → starts top-left, ends bottom-right ↘'}</div>`);
+      L.push(`<div class="r">Roots: ${uniq.map(r0 => { const mult = ps.filter(x => x === r0).length; return `x = ${num(r0)}${mult === 2 ? ' (<b>repeated → touches</b> the axis)' : mult === 3 ? ' (triple → flattens & crosses)' : ' (crosses)'}`; }).join('; ')}</div>`);
+      L.push(`<div class="r">y-intercept: put x = 0 → <b>${num(f(0), 2)}</b></div>`);
+    } else {
+      const K = k.v || 1, C = c.v, sq = t.v === 'rec2';
+      f = x => x === 0 ? NaN : K / (sq ? x * x : x) + C;
+      p.vline(0, p.col.c4, { dash: 1, w: 1.6 }); p.hline(C, p.col.c4, { dash: 1, w: 1.6 });
+      p.fn(f, p.col.c1);
+      let xi = [];
+      if (!sq && C !== 0) xi = [-K / C]; if (sq && -K / C > 0) xi = [-Math.sqrt(-K / C), Math.sqrt(-K / C)];
+      xi.forEach((x, i) => p.pt(x, 0, p.col.c3, sq ? (i ? `(±${plainNice(x)}, 0)` : '') : `(${plainNice(x)}, 0)`, { below: 1 }));
+      L.push(`<div class="r"><b>y = ${sq ? F(K, 'x²') : F(K, 'x')} ${C ? sgn(C).trim() : ''}</b></div>`);
+      L.push(`<div class="r">Asymptotes (dashed): <b>x = 0</b> and <b>y = ${C}</b> – the curve gets closer and closer but never touches.</div>`);
+      L.push(`<div class="r">${sq ? (K > 0 ? 'k/x² is always positive → both branches sit above the asymptote y = ' + C : 'k &lt; 0 → both branches below y = ' + C) : (K > 0 ? 'k &gt; 0 → branches in the top-right and bottom-left (relative to the asymptotes)' : 'k &lt; 0 → branches in the top-left and bottom-right')}</div>`);
+      L.push(`<div class="r">x-intercepts: ${xi.length ? xi.map(x => 'x = ' + num(x, 3)).join(', ') + ` <span class="muted">(set y = 0 and solve)</span>` : 'none'}</div>`);
+    }
+    if (ln.v) {
+      const g = x => m.v * x + n.v; p.fn(g, p.col.c2);
+      const ivs = solveIneq(x => f(x) - g(x), '>', p.xmin, p.xmax);
+      // count sign changes that are roots, not asymptotes
+      const xs = []; const N = 3000; let pv = f(p.xmin) - g(p.xmin);
+      for (let i = 1; i <= N; i++) {
+        const x = p.xmin + (p.xmax - p.xmin) * i / N; const v = f(x) - g(x);
+        if (isFinite(v) && isFinite(pv) && (v === 0 || pv * v < 0) && Math.abs(v - pv) < 5) {
+          let lo = x - (p.xmax - p.xmin) / N, hi = x; for (let j = 0; j < 50; j++) { const mm = (lo + hi) / 2; if ((f(mm) - g(mm)) * (f(lo) - g(lo)) <= 0) hi = mm; else lo = mm; }
+          xs.push((lo + hi) / 2);
+        }
+        pv = v;
+      }
+      xs.forEach(x => p.pt(x, g(x), p.col.c4, '', { r: 5 }));
+      L.push(`<div class="r">Line <span style="color:var(--c2)">y = ${poly([m.v, n.v])}</span> meets the curve <b>${xs.length}</b> time${xs.length === 1 ? '' : 's'} (in this window) → the equation f(x) = ${poly([m.v, n.v])} has <b>${xs.length}</b> real solution${xs.length === 1 ? '' : 's'} here.</div>`);
+    }
+    out.innerHTML = L.join('');
+  };
+};
+
+/* 1.12 transformations */
+W['1.12'] = el => {
+  el.innerHTML = `<p>Grey dashed = original <b>y = f(x)</b>. Colour = transformed. Watch where point <b>P</b> goes. Rule of thumb: changes <b>inside</b> the bracket hit x and do the <i>opposite</i> of what you'd expect; changes <b>outside</b> hit y and do what you'd expect.</p>`;
+  const r = h('div', { class: 'inrow' }); el.appendChild(r);
+  const ct = h('div', { class: 'ctrls' }); el.appendChild(ct);
+  const p = new Plot(el, { xmin: -8, xmax: 8, ymin: -10, ymax: 10 });
+  const out = h('div', { class: 'out' }); el.appendChild(out);
+  const up = () => p.draw();
+  const base = selIn(r, 'f(x) =', [['cub', 'x²(x − 3)'], ['sq', 'x²'], ['rec', '1/x']], 'cub', up);
+  const tr = selIn(r, 'transform', [['up', 'f(x) + a'], ['in', 'f(x + a)'], ['st', 'a f(x)'], ['hs', 'f(ax)'], ['rx', '−f(x)'], ['ry', 'f(−x)']], 'in', up);
+  const a = slider(ct, 'a', -4, 4, .5, 2, up);
+  const B = { cub: [x => x * x * (x - 3), [2, -4], 'x²(x − 3)'], sq: [x => x * x, [2, 4], 'x²'], rec: [x => x === 0 ? NaN : 1 / x, [1, 1], '1/x'] };
+  p.render = p => {
+    p.axes();
+    const [f, P0, fs] = B[base.v]; let A = a.v; const T = tr.v;
+    if ((T === 'st' || T === 'hs') && A === 0) A = .5;
+    let g, map, rule, desc, name;
+    switch (T) {
+      case 'up': g = x => f(x) + A; map = ([x, y]) => [x, y + A]; rule = `(x, y) → (x, y ${A < 0 ? '−' : '+'} ${num(Math.abs(A))})`; desc = `Translation <b>${A >= 0 ? 'up' : 'down'} ${num(Math.abs(A))}</b> – vector (0, ${num(A)})`; name = `f(x) ${A < 0 ? '−' : '+'} ${num(Math.abs(A))}`; break;
+      case 'in': g = x => f(x + A); map = ([x, y]) => [x - A, y]; rule = `(x, y) → (x ${A < 0 ? '+' : '−'} ${num(Math.abs(A))}, y)`; desc = `Translation <b>${A >= 0 ? 'LEFT' : 'RIGHT'} ${num(Math.abs(A))}</b> – vector (${num(-A)}, 0). Opposite of the sign inside!`; name = `f(x ${A < 0 ? '−' : '+'} ${num(Math.abs(A))})`; break;
+      case 'st': g = x => A * f(x); map = ([x, y]) => [x, A * y]; rule = `(x, y) → (x, ${num(A)}y)`; desc = `Vertical stretch, scale factor <b>${num(A)}</b> – y-values × ${num(A)}${A < 0 ? ' (negative also reflects in the x-axis)' : ''}`; name = `${num(A)}f(x)`; break;
+      case 'hs': g = x => f(A * x); map = ([x, y]) => [x / A, y]; rule = `(x, y) → (${F('x', num(A))}, y)`; desc = `Horizontal stretch, scale factor <b>${nice(1 / A)}</b> – x-values ÷ ${num(A)}${A < 0 ? ' (negative also reflects in the y-axis)' : ''}. Opposite again!`; name = `f(${num(A)}x)`; break;
+      case 'rx': g = x => -f(x); map = ([x, y]) => [x, -y]; rule = '(x, y) → (x, −y)'; desc = 'Reflection in the <b>x-axis</b> (y-values flip sign)'; name = '−f(x)'; break;
+      default: g = x => f(-x); map = ([x, y]) => [-x, y]; rule = '(x, y) → (−x, y)'; desc = 'Reflection in the <b>y-axis</b> (x-values flip sign)'; name = 'f(−x)';
+    }
+    p.fn(f, p.col.mute, { dash: 1, w: 2 }); p.fn(g, p.col.c1, { w: 3 });
+    const P1 = map(P0);
+    p.pt(P0[0], P0[1], p.col.mute, `P(${num(P0[0])}, ${num(P0[1])})`);
+    p.pt(P1[0], P1[1], p.col.c2, `P′(${num(P1[0], 2)}, ${num(P1[1], 2)})`);
+    let asym = '';
+    if (base.v === 'rec') {
+      const vx = map([0, 0])[0], hy = map([1, 0])[1];
+      p.vline(vx, p.col.c4, { dash: 1, w: 1.4 }); p.hline(hy, p.col.c4, { dash: 1, w: 1.4 });
+      asym = `<div class="r">Asymptotes move too: x = 0 → <b>x = ${num(vx, 2)}</b>, y = 0 → <b>y = ${num(hy, 2)}</b></div>`;
+    }
+    out.innerHTML = `<div class="r"><b>y = ${name}</b> where f(x) = ${fs}</div><div class="r">${desc}</div><div class="r">Every point: <b>${rule}</b></div><div class="r">P(${num(P0[0])}, ${num(P0[1])}) → <b>P′(${num(P1[0], 2)}, ${num(P1[1], 2)})</b></div>${asym}`;
+  };
+};
+/* ================= lesson content (1.1 – 1.6) ================= */
+const L = [];
+
+L.push({
+  ref: '1.1', title: 'Laws of indices for all rational exponents', diff: 'Easy',
+  short: 'Fractional & negative powers, same-base trick, “in terms of y”',
+  key: `
+  <p>Every indices question in P1 is solved with these rules. Learn them until they're automatic.</p>
+  <div class="law">
+    <div>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup><small>multiply → add powers</small></div>
+    <div>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup><small>divide → subtract powers</small></div>
+    <div>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup><small>power of a power → multiply</small></div>
+    <div>a<sup>0</sup> = 1<small>anything (≠ 0) to the power 0</small></div>
+    <div>a<sup>−n</sup> = ${F(1, 'a<sup>n</sup>')}<small>negative → “one over”</small></div>
+    <div>a<sup>${F(1, 'n')}</sup> = ${NR('n', 'a')}<small>1/n → n-th root</small></div>
+    <div>a<sup>${F('m', 'n')}</sup> = (${NR('n', 'a')})<sup>m</sup><small>bottom = root, top = power</small></div>
+    <div>(ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup><small>power applies to every factor</small></div>
+  </div>
+  <h3>The 4 exam techniques</h3>
+  <ul class="tight">
+    <li><b>Same base.</b> Rewrite everything as a power of one number: 4 = 2², 8 = 2³, 9 = 3², 27 = 3³, ${S(3)} = 3<sup>½</sup>, ${F(1, 9)} = 3<sup>−2</sup>. Then compare or add the powers.</li>
+    <li><b>Split the power.</b> a<sup>x+1</sup> = a<sup>x</sup> × a, a<sup>x−2</sup> = ${F('a<sup>x</sup>', 'a²')}, a<sup>−1.5</sup> = a<sup>−2</sup> × a<sup>½</sup>. This is how you answer “in terms of y” and “= k√3” questions.</li>
+    <li><b>Form kx<sup>n</sup>.</b> Turn roots and fractions into powers: ${F(3, S('x'))} = 3x<sup>−½</sup>. Split fractions term by term. (You'll need this constantly for differentiation.)</li>
+    <li><b>Hidden quadratic.</b> If you see 9<sup>x</sup> and 3<sup>x</sup> (or x and x<sup>½</sup>), substitute p = 3<sup>x</sup> so 9<sup>x</sup> = p². Solve, then reject impossible values (3<sup>x</sup> can never be negative).</li>
+  </ul>`,
+  ex: [
+    { q: `Given that 3<sup>−1.5</sup> = a${S(3)}, find the exact value of a.`, s: [`Split the power into a whole number and a half: −1.5 = −2 + 0.5`, `3<sup>−1.5</sup> = 3<sup>−2</sup> × 3<sup>½</sup> = ${F(1, 9)} × ${S(3)}`, `So <b>a = ${F(1, 9)}</b>`], tip: 'Any time the answer must be "k√something", split the power into whole + ½.' },
+    { q: `Evaluate 32<sup>${F(3, 5)}</sup> without a calculator.`, s: [`Bottom of the fraction is 5 → fifth root: ${NR(5, 32)} = 2 (2×2×2×2×2 = 32)`, `Top is 3 → cube it: 2³ = <b>8</b>`, `Sanity check: a power between 0 and 1 makes a number &gt; 1 smaller. 8 &lt; 32 ✓`], tip: 'On a calculator you MUST type 32^(3÷5) with brackets – without them you get a huge wrong answer.' },
+    { q: `Given y = 3<sup>x</sup>, express ${F(81, '9<sup>2−3x</sup>')} in terms of y.`, s: [`Write everything in base 3: 81 = 3⁴ and 9<sup>2−3x</sup> = (3²)<sup>2−3x</sup> = 3<sup>4−6x</sup>`, `Divide → subtract powers: 3<sup>4 − (4 − 6x)</sup> = 3<sup>6x</sup>`, `3<sup>6x</sup> = (3<sup>x</sup>)<sup>6</sup> = <b>y<sup>6</sup></b>`] },
+    { q: `Given y = 2<sup>x</sup>, express ${F(1, '2<sup>x+1</sup>')} in terms of y.`, s: [`Split the power: 2<sup>x+1</sup> = 2<sup>x</sup> × 2<sup>1</sup> = 2y`, `Put it back under the 1: <b>${F(1, '2y')}</b>`], tip: 'Don\'t lose the "1 over" and don\'t ignore the +1 – both are common errors.' },
+    { q: `Solve 4<sup>x+1</sup> = 8<sup>x</sup>.`, s: [`Base 2: 4<sup>x+1</sup> = 2<sup>2(x+1)</sup> = 2<sup>2x+2</sup>, and 8<sup>x</sup> = 2<sup>3x</sup>`, `Same base, so the powers are equal: 2x + 2 = 3x`, `<b>x = 2</b>`] },
+    { q: `Write ${F('2x² − 4' + S('x'), 'x')} in the form Ax<sup>p</sup> + Bx<sup>q</sup>.`, s: [`Split the fraction: ${F('2x²', 'x')} − ${F('4' + S('x'), 'x')}`, `${S('x')} = x<sup>½</sup>, so second term = 4x<sup>½ − 1</sup> = 4x<sup>−½</sup>`, `<b>2x − 4x<sup>−½</sup></b>`] }
+  ],
+  traps: `<ul class="tight">
+    <li>(2x³)⁴ is <b>16</b>x¹² – the 2 gets raised to the power too, not multiplied by 4.</li>
+    <li>3 × 9<sup>x</sup> is <b>not</b> 27<sup>x</sup>. Write it as 3 × 3<sup>2x</sup> = 3<sup>2x+1</sup>.</li>
+    <li>x<sup>−½</sup> is ${F(1, S('x'))}, not −${S('x')}. Negative power = reciprocal, never a negative number.</li>
+    <li>Writing "1/9y²" is ambiguous. Write ${F('y²', 9)} or ${F(1, 9)}y².</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Evaluate 27<sup>${F(2, 3)}</sup>.`, f: [{ l: 'Answer', a: 9 }], s: `<ol><li>${CR(27)} = 3</li><li>3² = <b>9</b></li></ol>`, hint: 'bottom = root, top = power' },
+    { lv: 'E', t: 'num', q: `Evaluate 16<sup>−${F(3, 4)}</sup>. (Fractions like 1/8 are fine.)`, f: [{ l: 'Answer', a: 1 / 8 }], s: `<ol><li>${NR(4, 16)} = 2, then 2³ = 8</li><li>Negative → one over: <b>${F(1, 8)}</b></li></ol>`, hint: 'deal with the negative last: one over' },
+    { lv: 'E', t: 'num', q: `Evaluate (${F(8, 27)})<sup>${F(2, 3)}</sup>.`, f: [{ l: 'Answer', a: 4 / 9 }], s: `<ol><li>Cube root of top and bottom: ${F(2, 3)}</li><li>Square: <b>${F(4, 9)}</b></li></ol>` },
+    { lv: 'E', t: 'num', q: `Write ${F(3, S('x'))} in the form ax<sup>n</sup>.`, f: [{ l: 'a =', a: 3 }, { l: 'n =', a: -0.5 }], s: `${S('x')} = x<sup>½</sup>, and dividing by it gives a negative power: <b>3x<sup>−½</sup></b>. So a = 3, n = −½.` },
+    { lv: 'M', t: 'num', q: `Given that 5<sup>−1.5</sup> = a${S(5)}, find a.`, f: [{ l: 'a =', a: 1 / 25 }], s: `5<sup>−1.5</sup> = 5<sup>−2</sup> × 5<sup>½</sup> = ${F(1, 25)}${S(5)} so <b>a = ${F(1, 25)}</b>` , hint: 'split −1.5 into −2 + ½'},
+    { lv: 'M', t: 'mc', q: `Given y = 2<sup>x</sup>, which is ${F(1, '2<sup>x−1</sup>')} in terms of y?`, o: [F(2, 'y'), F('y', 2), F(1, '2y'), '2y'], a: 0, s: `2<sup>x−1</sup> = 2<sup>x</sup> × 2<sup>−1</sup> = ${F('y', 2)}. So ${F(1, '2<sup>x−1</sup>')} = 1 ÷ ${F('y', 2)} = <b>${F(2, 'y')}</b>` },
+    { lv: 'M', t: 'mc', q: `Given y = 3<sup>x</sup>, which is 9<sup>x−1</sup> in terms of y?`, o: [F('y²', 9), '9y²', 'y² − 9', F(1, '9y²')], a: 0, s: `9<sup>x−1</sup> = 3<sup>2x−2</sup> = 3<sup>2x</sup> × 3<sup>−2</sup> = ${F('y²', 9)}` },
+    { lv: 'M', t: 'num', q: `Solve 9<sup>x</sup> = 27.`, f: [{ l: 'x =', a: 1.5 }], s: `3<sup>2x</sup> = 3<sup>3</sup> → 2x = 3 → <b>x = ${F(3, 2)}</b>` },
+    { lv: 'M', t: 'num', q: `Solve 4<sup>x+1</sup> = 8<sup>x</sup>.`, f: [{ l: 'x =', a: 2 }], s: `2<sup>2x+2</sup> = 2<sup>3x</sup> → 2x + 2 = 3x → <b>x = 2</b>` },
+    { lv: 'H', t: 'mc', q: `Given that ${F('3<sup>x</sup>', '9<sup>y</sup>')} = 27${S(3)}, express y in terms of x.`, o: [`y = ${F('x', 2)} − ${F(7, 4)}`, `y = ${F('x − 3', 2)}`, 'y = 2x − 7', `y = ${F('x', 2)} − ${F(3, 4)}`], a: 0, s: `<ol><li>Left: 3<sup>x</sup> ÷ 3<sup>2y</sup> = 3<sup>x−2y</sup></li><li>Right: 27${S(3)} = 3³ × 3<sup>½</sup> = 3<sup>3.5</sup></li><li>x − 2y = 3.5 → <b>y = ${F('x', 2)} − ${F(7, 4)}</b></li></ol>`, hint: 'write 27√3 as one power of 3' },
+    { lv: 'H', t: 'num', set: 1, q: `Solve 9<sup>x</sup> − 4(3<sup>x</sup>) + 3 = 0.`, f: [{ l: 'x =', a: 0 }, { l: 'x =', a: 1 }], s: `<ol><li>Let p = 3<sup>x</sup>, so 9<sup>x</sup> = p²: p² − 4p + 3 = 0</li><li>(p − 1)(p − 3) = 0 → p = 1 or 3</li><li>3<sup>x</sup> = 1 → x = 0; 3<sup>x</sup> = 3 → x = 1</li></ol>`, hint: 'let p = 3^x' },
+    { lv: 'H', t: 'num', q: `Given that (3pq²)⁴ × 2p${S('q<sup>8</sup>')} ≡ ap<sup>b</sup>q<sup>c</sup>, find a, b and c.`, f: [{ l: 'a =', a: 162 }, { l: 'b =', a: 5 }, { l: 'c =', a: 12 }], s: `<ol><li>(3pq²)⁴ = 81p⁴q⁸</li><li>${S('q<sup>8</sup>')} = q⁴</li><li>81 × 2 = 162, p⁴ × p = p⁵, q⁸ × q⁴ = q¹²</li><li><b>a = 162, b = 5, c = 12</b></li></ol>` },
+    { lv: 'X', m: 4, t: 'num', set: 1, q: `Solve, using algebra, 2<sup>2x+1</sup> − 9(2<sup>x</sup>) + 4 = 0.`, f: [{ l: 'x =', a: -1 }, { l: 'x =', a: 2 }], s: `<ol><li>2<sup>2x+1</sup> = 2 × (2<sup>x</sup>)². Let p = 2<sup>x</sup>: 2p² − 9p + 4 = 0 <i>(M1)</i></li><li>(2p − 1)(p − 4) = 0 → p = ½ or 4 <i>(A1)</i></li><li>2<sup>x</sup> = ½ → x = −1 <i>(M1)</i>; 2<sup>x</sup> = 4 → x = 2 <i>(A1)</i></li></ol>` },
+    { lv: 'X', m: 6, t: 'self', q: `(a) Solve 3x³ − 10x² − 8x = 0.  <b>(3)</b><br>(b) Hence find all real solutions of 3y − 10y<sup>${F(2, 3)}</sup> − 8y<sup>${F(1, 3)}</sup> = 0.  <b>(3)</b>`, s: `<ol><li>(a) x(3x² − 10x − 8) = 0 → x(3x + 2)(x − 4) = 0 <i>(M1 M1)</i></li><li>x = 0, x = −${F(2, 3)}, x = 4 <i>(A1)</i></li><li>(b) Spot the link: if x = y<sup>⅓</sup> then x³ = y and x² = y<sup>⅔</sup>. So the equation in (b) is the equation in (a) with x = y<sup>⅓</sup> <i>(M1)</i></li><li>y<sup>⅓</sup> = 0 → y = 0; y<sup>⅓</sup> = −${F(2, 3)} → y = (−${F(2, 3)})³ = −${F(8, 27)}; y<sup>⅓</sup> = 4 → y = 64 <i>(M1 A1)</i></li><li><b>y = 0, −${F(8, 27)}, 64</b> (cube roots of negatives are fine, so nothing is rejected)</li></ol>` }
+  ],
+  gen() {
+    if (Math.random() < .55) {
+      const rr = rnd(2, 5), n = rr <= 3 ? rnd(2, 4) : rnd(2, 3); const base = rr ** n;
+      let m = pick([1, 2, 3, -1, -2, -3]); if (m === n) m = 1;
+      const ans = rr ** m;
+      return { lv: 'M', t: 'num', q: `Evaluate ${base}<sup>${m < 0 ? '−' : ''}${F(Math.abs(m), n)}</sup>.`, f: [{ l: 'Answer', a: ans }], s: `<ol><li>Root: ${n === 2 ? S(base) : NR(n, base)} = ${rr}</li><li>Power: ${rr}<sup>${Math.abs(m)}</sup> = ${rr ** Math.abs(m)}</li>${m < 0 ? `<li>Negative → one over: <b>${F(1, rr ** Math.abs(m))}</b></li>` : ''}</ol>` };
+    }
+    const b = pick([2, 3, 5]), k = pick([-2, -1, 1, 2, 3]), inv = Math.random() < .5;
+    const bk = b ** Math.abs(k);
+    const val = k > 0 ? `${bk}y` : F('y', bk);
+    const ansHtml = inv ? (k > 0 ? F(1, `${bk}y`) : F(bk, 'y')) : val;
+    const wrong = inv ? [val, k > 0 ? F(bk, 'y') : F(1, `${bk}y`), `y${k > 0 ? ' + ' : ' − '}${Math.abs(k)}`] : [k > 0 ? F('y', bk) : `${bk}y`, `y${k > 0 ? ' + ' : ' − '}${Math.abs(k)}`, `y<sup>${k}</sup>`];
+    const ex = `${b}<sup>x${k > 0 ? '+' : '−'}${Math.abs(k)}</sup>`;
+    return { lv: 'M', t: 'mc', q: `Given y = ${b}<sup>x</sup>, express ${inv ? F(1, ex) : ex} in terms of y.`, o: [ansHtml, ...wrong], a: 0, s: `${ex} = ${b}<sup>x</sup> × ${b}<sup>${k}</sup> = ${val}${inv ? `, so the reciprocal is <b>${ansHtml}</b>` : ''}` };
+  }
+});
+
+L.push({
+  ref: '1.2', title: 'Surds: simplify, manipulate, rationalise denominators', diff: 'Easy',
+  short: 'Simplify √N, expand, rationalise with the conjugate, solve surd equations',
+  key: `
+  <div class="law">
+    <div>${S('ab')} = ${S('a')} × ${S('b')}<small>split a root of a product</small></div>
+    <div>${S(F('a', 'b'))} = ${F(S('a'), S('b'))}<small>split a root of a fraction</small></div>
+    <div>${S('a')} × ${S('a')} = a<small>a root times itself kills the root</small></div>
+    <div>(a + ${S('b')})(a − ${S('b')}) = a² − b<small>difference of two squares</small></div>
+  </div>
+  <h3>Simplifying</h3>
+  <p>Pull out the <b>biggest square factor</b>: ${S(180)} = ${S('36 × 5')} = 6${S(5)}. Only like surds add: 5${S(3)} + 4${S(3)} − 2${S(3)} = 7${S(3)}, but ${S(2)} + ${S(3)} can't be combined.</p>
+  <h3>Rationalising = no surd on the bottom</h3>
+  <ul class="tight">
+    <li><b>Just a surd on the bottom:</b> multiply top and bottom by that surd. ${F(5, S(2))} = ${F('5' + S(2), 2)}</li>
+    <li><b>Number ± surd on the bottom:</b> multiply top and bottom by the <b>conjugate</b> (same terms, middle sign flipped). The bottom becomes (first)² − (surd)² which has no root.</li>
+  </ul>
+  <p>Multiplying top and bottom by the same thing is multiplying by 1, so the value never changes, only how it looks.</p>`,
+  ex: [
+    { q: `Show that ${F(S(180) + ' − ' + S(80), S(5))} is an integer.`, s: [`${S(180)} = 6${S(5)} and ${S(80)} = 4${S(5)}`, `Top = 6${S(5)} − 4${S(5)} = 2${S(5)}`, `${F('2' + S(5), S(5))} = <b>2</b>`] },
+    { q: `Write ${F(1, '4 − 2' + S(2))} in the form a + b${S(2)}.`, s: [`Conjugate of the bottom: 4 + 2${S(2)}`, `Bottom: 4² − (2${S(2)})² = 16 − 8 = 8`, `Top: 1 × (4 + 2${S(2)}) = 4 + 2${S(2)}`, `${F('4 + 2' + S(2), 8)} = <b>${F(1, 2)} + ${F(1, 4)}${S(2)}</b>`] },
+    { q: `Write ${F('1 + ' + S(3), '2 − ' + S(3))} in the form a + b${S(3)}.`, s: [`Multiply top and bottom by (2 + ${S(3)})`, `Bottom: 4 − 3 = 1`, `Top: (1 + ${S(3)})(2 + ${S(3)}) = 2 + ${S(3)} + 2${S(3)} + 3`, `= <b>5 + 3${S(3)}</b>`], tip: 'Expand the top with every term × every term. √3 × √3 = 3, not 9.' },
+    { q: `Solve ${S(3)}(2x − ${S(3)}) = x + 3, giving x in the form a + b${S(3)}.`, s: [`Expand: 2${S(3)}x − 3 = x + 3`, `Collect x terms: 2${S(3)}x − x = 6 → x(2${S(3)} − 1) = 6`, `x = ${F(6, '2' + S(3) + ' − 1')}, then rationalise with (2${S(3)} + 1)`, `Bottom: 12 − 1 = 11. Top: 12${S(3)} + 6`, `<b>x = ${F(6, 11)} + ${F(12, 11)}${S(3)}</b>`], tip: 'Surd equation = linear equation: collect x, factor it out, divide, rationalise.' }
+  ],
+  traps: `<ul class="tight">
+    <li>${S('9 + 16')} ≠ 3 + 4. Roots only split over × and ÷, never over + or −.</li>
+    <li>(2${S(3)})² = 4 × 3 = 12, not 2 × 3 = 6 and not 36.</li>
+    <li>Multiplying only the bottom by the conjugate changes the value. Always top <i>and</i> bottom.</li>
+    <li>"Solutions relying on calculator technology are not acceptable" = every line of working must be visible.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Simplify ${S(75)} in the form k${S(3)}.`, f: [{ l: 'k =', a: 5 }], s: `${S(75)} = ${S('25 × 3')} = <b>5${S(3)}</b>` },
+    { lv: 'E', t: 'num', q: `Simplify ${S(75)} + ${S(48)} − ${S(12)} in the form k${S(3)}.`, f: [{ l: 'k =', a: 7 }], s: `5${S(3)} + 4${S(3)} − 2${S(3)} = <b>7${S(3)}</b>` },
+    { lv: 'E', t: 'num', q: `Write ${F(6, S(3))} in the form k${S(3)}.`, f: [{ l: 'k =', a: 2 }], s: `${F('6' + S(3), 3)} = <b>2${S(3)}</b>` },
+    { lv: 'M', t: 'num', q: `Write ${F(6, S(7) + ' − 2')} in the form a + b${S(7)}.`, f: [{ l: 'a =', a: 4 }, { l: 'b =', a: 2 }], s: `<ol><li>× (${S(7)} + 2) top and bottom</li><li>Bottom: 7 − 4 = 3. Top: 6${S(7)} + 12</li><li>${F('6' + S(7) + ' + 12', 3)} = <b>4 + 2${S(7)}</b></li></ol>` },
+    { lv: 'M', t: 'num', q: `Write ${F('3 − ' + S(5), '3 + ' + S(5))} in the form a + b${S(5)}.`, f: [{ l: 'a =', a: 3.5 }, { l: 'b =', a: -1.5 }], s: `<ol><li>× (3 − ${S(5)}) top and bottom</li><li>Bottom: 9 − 5 = 4</li><li>Top: (3 − ${S(5)})² = 9 − 6${S(5)} + 5 = 14 − 6${S(5)}</li><li><b>${F(7, 2)} − ${F(3, 2)}${S(5)}</b></li></ol>` },
+    { lv: 'M', t: 'num', q: `Write ${F('5 + ' + S(3), '2 − ' + S(3))} in the form p + q${S(3)}.`, f: [{ l: 'p =', a: 13 }, { l: 'q =', a: 7 }], s: `<ol><li>× (2 + ${S(3)}): bottom 4 − 3 = 1</li><li>Top: 10 + 5${S(3)} + 2${S(3)} + 3 = <b>13 + 7${S(3)}</b></li></ol>` },
+    { lv: 'H', t: 'num', q: `Solve ${S(3)}(2x − ${S(3)}) = x + 3, giving x = a + b${S(3)}.`, f: [{ l: 'a =', a: 6 / 11 }, { l: 'b =', a: 12 / 11 }], s: `See worked example 4: <b>x = ${F(6, 11)} + ${F(12, 11)}${S(3)}</b>` },
+    { lv: 'H', t: 'num', q: `A rectangle has area (8 + 2${S(3)}) cm² and width (1 + ${S(3)}) cm. Find its length in the form a + b${S(3)}.`, f: [{ l: 'a =', a: -1 }, { l: 'b =', a: 3 }], s: `<ol><li>Length = ${F('8 + 2' + S(3), '1 + ' + S(3))}; × (1 − ${S(3)})</li><li>Bottom: 1 − 3 = −2</li><li>Top: 8 − 8${S(3)} + 2${S(3)} − 6 = 2 − 6${S(3)}</li><li>${F('2 − 6' + S(3), '−2')} = <b>−1 + 3${S(3)}</b> (≈ 4.20 cm, positive ✓)</li></ol>` },
+    { lv: 'X', m: 3, t: 'num', q: `Express (2x + ${S(5)})² + (x − 3${S(5)})² in the form ax² + bx${S(5)} + c, where a, b, c are integers.`, f: [{ l: 'a =', a: 5 }, { l: 'b =', a: -2 }, { l: 'c =', a: 50 }], s: `<ol><li>(2x + ${S(5)})² = 4x² + 4${S(5)}x + 5</li><li>(x − 3${S(5)})² = x² − 6${S(5)}x + 45</li><li>Add: <b>5x² − 2x${S(5)} + 50</b></li></ol>` },
+    { lv: 'X', m: 6, t: 'self', q: `(a) Write ${F('8 − ' + S(15), '2' + S(3) + ' + ' + S(5))} in the form a${S(3)} + b${S(5)} where a and b are integers. <b>(3)</b><br>(b) Hence, or otherwise, solve (x + 5${S(3)})${S(5)} = 40 − 2x${S(3)}. <b>(3)</b>`, s: `<ol><li>(a) × (2${S(3)} − ${S(5)}): bottom = 12 − 5 = 7</li><li>Top: 16${S(3)} − 8${S(5)} − 2${S(45)} + ${S(75)} = 16${S(3)} − 8${S(5)} − 6${S(5)} + 5${S(3)} = 21${S(3)} − 14${S(5)}</li><li>÷ 7: <b>3${S(3)} − 2${S(5)}</b></li><li>(b) x${S(5)} + 5${S(15)} = 40 − 2x${S(3)} → x(${S(5)} + 2${S(3)}) = 40 − 5${S(15)} = 5(8 − ${S(15)})</li><li>x = 5 × ${F('8 − ' + S(15), '2' + S(3) + ' + ' + S(5))} = 5(3${S(3)} − 2${S(5)}) = <b>15${S(3)} − 10${S(5)}</b></li></ol>` }
+  ],
+  gen() {
+    const n = pick([2, 3, 5, 7]); let a, b, c, d, D;
+    do { a = rnd(-5, 6); b = rnd(-3, 3); c = rnd(1, 6); d = pick([-2, -1, 1, 2]); D = c * c - d * d * n; } while (D === 0 || (a === 0 && b === 0));
+    const p = (a * c - b * d * n) / D, q = (b * c - a * d) / D;
+    const ex = (x, y) => { let s = x ? minus(String(x)) : ''; if (y) s += (s ? (y < 0 ? ' − ' : ' + ') : (y < 0 ? '−' : '')) + (Math.abs(y) === 1 ? '' : Math.abs(y)) + S(n); return s || '0'; };
+    return { lv: 'M', t: 'num', q: `Write ${F(ex(a, b), ex(c, d))} in the form p + q${S(n)}. (Fractions allowed, e.g. -3/7.)`, f: [{ l: 'p =', a: p }, { l: 'q =', a: q }], s: `<ol><li>Multiply top and bottom by the conjugate ${ex(c, -d)}</li><li>Bottom: ${c}² − ${d * d}×${n} = ${D}</li><li>Top: (${ex(a, b)})(${ex(c, -d)}) = ${ex(a * c - b * d * n, b * c - a * d)}</li><li>Divide by ${D}: p = ${fr(a * c - b * d * n, D)}, q = ${fr(b * c - a * d, D)}</li></ol>` };
+  }
+});
+
+L.push({
+  ref: '1.3', title: 'Quadratic functions and their graphs', diff: 'Easy',
+  short: 'Shape, intercepts, roots, turning point, finding the equation',
+  key: `
+  <p>A quadratic is <b>y = ax² + bx + c</b> (a ≠ 0). Its graph is a <b>parabola</b>.</p>
+  <ul class="tight">
+    <li><b>a &gt; 0</b> → ∪ shape, has a minimum. <b>a &lt; 0</b> → ∩ shape, has a maximum.</li>
+    <li><b>y-intercept</b>: put x = 0 → (0, c).</li>
+    <li><b>x-intercepts (roots)</b>: put y = 0 and solve (factorise / formula / complete the square).</li>
+    <li><b>Line of symmetry</b> is halfway between the roots: x = ${F('p + q', 2)}, or x = −${F('b', '2a')}. The turning point sits on it.</li>
+  </ul>
+  <h3>Three useful forms</h3>
+  <ul class="tight">
+    <li>y = ax² + bx + c → read off <b>c</b> (y-intercept)</li>
+    <li>y = a(x − p)(x − q) → read off <b>roots p and q</b></li>
+    <li>y = a(x + h)² + k → read off <b>turning point (−h, k)</b> (lesson 1.5)</li>
+  </ul>
+  <p><b>Sketch checklist</b> (each is usually a mark): correct shape · y-intercept labelled · x-intercepts labelled · turning point labelled if asked.</p>`,
+  ex: [
+    { q: `Sketch y = x² − 2x − 8, showing all intercepts and the turning point.`, s: [`a = 1 &gt; 0 → ∪ shape`, `y-intercept: (0, −8)`, `Roots: (x − 4)(x + 2) = 0 → (−2, 0) and (4, 0)`, `Symmetry: halfway between −2 and 4 → x = 1. y = 1 − 2 − 8 = −9 → minimum (1, −9)`] },
+    { q: `A quadratic has a minimum at (7, −18) and crosses the x-axis at x = 4. Find its equation.`, s: [`Symmetry: 4 is 3 left of 7, so the other root is 3 right: x = 10`, `y = a(x − 4)(x − 10)`, `Use the minimum: −18 = a(3)(−3) = −9a → a = 2`, `<b>y = 2x² − 28x + 80</b>`], tip: 'Use the line of symmetry to find a missing root for free.' },
+    { q: `A quadratic has a maximum at (−2, 12) and crosses the negative x-axis at −5. Find f(x).`, s: [`Turning-point form: f(x) = a(x + 2)² + 12`, `Use (−5, 0): 0 = a(−3)² + 12 → 9a = −12 → a = −${F(4, 3)}`, `<b>f(x) = −${F(4, 3)}(x + 2)² + 12</b> = −${F(4, 3)}x² − ${F(16, 3)}x + ${F(20, 3)}`] }
+  ],
+  traps: `<ul class="tight">
+    <li>Forgetting the coordinates: write (0, −8), not just −8, on a sketch.</li>
+    <li>y = −(x − 1)(x − 5) is ∩ – the minus sign in front flips it.</li>
+    <li>Roots of (x + 2) are x = −2: the sign flips when you set the bracket to 0.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `For y = x² − 6x + 8, find the y-intercept.`, f: [{ l: 'y =', a: 8 }], s: `Put x = 0: <b>y = 8</b>` },
+    { lv: 'E', t: 'num', set: 1, q: `Find the roots of y = x² − 6x + 8.`, f: [{ l: 'x =', a: 2 }, { l: 'x =', a: 4 }], s: `(x − 2)(x − 4) = 0 → <b>x = 2, x = 4</b>` },
+    { lv: 'E', t: 'num', q: `Find the line of symmetry of y = x² − 6x + 8 (give the x-value).`, f: [{ l: 'x =', a: 3 }], s: `Halfway between 2 and 4 → <b>x = 3</b>` },
+    { lv: 'M', t: 'num', q: `Find the coordinates of the maximum point of y = −(x − 1)(x − 5).`, f: [{ l: 'x =', a: 3 }, { l: 'y =', a: 4 }], s: `<ol><li>Roots 1 and 5 → symmetry x = 3</li><li>y = −(2)(−2) = 4 → <b>(3, 4)</b></li></ol>` },
+    { lv: 'M', t: 'mc', q: `Which describes the graph of y = 3 − 2x²?`, o: ['∩ shape, maximum at (0, 3)', '∪ shape, minimum at (0, 3)', '∩ shape, maximum at (3, 0)', '∪ shape, minimum at (0, −2)'], a: 0, s: `a = −2 &lt; 0 → ∩. No x term so the vertex is on the y-axis at (0, 3).` },
+    { lv: 'H', t: 'num', q: `A quadratic has a maximum at (−2, 12) and crosses the x-axis at −5. Find the other root and the coefficient of x².`, f: [{ l: 'other root x =', a: 1 }, { l: 'coefficient of x² =', a: -4 / 3 }], s: `<ol><li>−5 is 3 left of −2, so the other root is 3 right: <b>x = 1</b></li><li>y = a(x + 5)(x − 1); at x = −2: 12 = a(3)(−3) → <b>a = −${F(4, 3)}</b></li></ol>` },
+    { lv: 'X', m: 7, t: 'num', q: `f(x) = 5 + 8x − 2x²<br>(a) Express f(x) in the form a − b(x + c)². <b>(3)</b><br>The curve y = f(x) − 7 crosses the x-axis at P and Q and the y-axis at R.<br>(b) Find the area of triangle PQR in the form m${S('n')}. <b>(4)</b>`, f: [{ l: 'a =', a: 13 }, { l: 'b =', a: 2 }, { l: 'c =', a: -2 }, { l: 'm =', a: 2 }, { l: 'n =', a: 3 }], s: `<ol><li>(a) −2(x² − 4x) + 5 = −2[(x − 2)² − 4] + 5 = <b>13 − 2(x − 2)²</b></li><li>(b) y = −2x² + 8x − 2. y = 0 → x² − 4x + 1 = 0 → x = 2 ± ${S(3)}</li><li>PQ = 2${S(3)}; R = (0, −2) so the height is 2</li><li>Area = ½ × 2${S(3)} × 2 = <b>2${S(3)}</b></li></ol>` }
+  ]
+});
+
+L.push({
+  ref: '1.4', title: 'The discriminant b² − 4ac', diff: 'Medium',
+  short: 'Number of roots, tangents, finding ranges of k',
+  key: `
+  <p>For ax² + bx + c = 0 the <b>discriminant</b> is b² − 4ac (the bit under the root in the formula).</p>
+  <div class="law">
+    <div>b² − 4ac <b>&gt; 0</b><small>2 distinct real roots · crosses x-axis twice</small></div>
+    <div>b² − 4ac <b>= 0</b><small>1 repeated root · touches · line is a tangent</small></div>
+    <div>b² − 4ac <b>&lt; 0</b><small>no real roots · never meets</small></div>
+    <div>b² − 4ac <b>≥ 0</b><small>"real roots" (could be equal)</small></div>
+  </div>
+  <h3>The standard method for “k” questions</h3>
+  <ol class="tight">
+    <li>If a line and a curve are involved, set them equal.</li>
+    <li>Rearrange to <b>(…)x² + (…)x + (…) = 0</b> and write down a, b, c clearly (they may contain k).</li>
+    <li>Write the condition: b² − 4ac &gt; 0, = 0, or &lt; 0.</li>
+    <li>Expand and simplify into an equation or <b>quadratic inequality in k</b>, then solve it (sketch!) – lesson 1.9.</li>
+  </ol>`,
+  ex: [
+    { q: `kx² + 6kx + 5 = 0 (k ≠ 0) has no real roots. Find the range of k.`, s: [`a = k, b = 6k, c = 5`, `No real roots: (6k)² − 4(k)(5) &lt; 0 → 36k² − 20k &lt; 0`, `Factorise: 4k(9k − 5) &lt; 0 → critical values k = 0, ${F(5, 9)}`, `∪-shaped in k, want below zero → between: <b>0 &lt; k &lt; ${F(5, 9)}</b>`], tip: 'k = 0 is excluded anyway – it would not be a quadratic.' },
+    { q: `y = 4x + c is a tangent to y = 2x² + 8x + 3. Find c.`, s: [`Set equal: 2x² + 8x + 3 = 4x + c`, `Rearrange: 2x² + 4x + (3 − c) = 0`, `Tangent → b² − 4ac = 0: 16 − 8(3 − c) = 0`, `16 − 24 + 8c = 0 → <b>c = 1</b>`] },
+    { q: `The line y = k(2x − 1) does not cross or touch y = x² + 2x + 11. Find the possible values of k.`, s: [`x² + 2x + 11 = 2kx − k → x² + (2 − 2k)x + (11 + k) = 0`, `Never meets → b² − 4ac &lt; 0: (2 − 2k)² − 4(11 + k) &lt; 0`, `4 − 8k + 4k² − 44 − 4k &lt; 0 → 4k² − 12k − 40 &lt; 0 → k² − 3k − 10 &lt; 0`, `(k − 5)(k + 2) &lt; 0 → <b>−2 &lt; k &lt; 5</b>`], tip: 'Put brackets round b before squaring: (2 − 2k)², not 2 − 2k².' }
+  ],
+  traps: `<ul class="tight">
+    <li>Using a, b, c before rearranging to "= 0" – everything must be on one side.</li>
+    <li>(−3k)² = 9k² (positive!). Always bracket b.</li>
+    <li>Stopping at "k² − 3k − 10 &lt; 0" – you must solve the inequality to get the range.</li>
+    <li>"Two distinct roots" is &gt; 0, "real roots" is ≥ 0. Read carefully.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Find the discriminant of 2x² − 3x + 5.`, f: [{ l: 'b² − 4ac =', a: -31 }], s: `(−3)² − 4(2)(5) = 9 − 40 = <b>−31</b> → no real roots` },
+    { lv: 'E', t: 'mc', q: `How many real roots does x² + 6x + 9 = 0 have?`, o: ['1 (repeated)', '2', '0', '3'], a: 0, s: `36 − 36 = 0 → one repeated root (it's (x + 3)²)` },
+    { lv: 'M', t: 'num', q: `x² + kx + 9 = 0 has equal roots and k &gt; 0. Find k.`, f: [{ l: 'k =', a: 6 }], s: `k² − 36 = 0 → k = ±6 → <b>k = 6</b>` },
+    { lv: 'M', t: 'num', q: `kx² + 4x + 1 = 0 has equal roots. Find k.`, f: [{ l: 'k =', a: 4 }], s: `16 − 4k = 0 → <b>k = 4</b>` },
+    { lv: 'M', t: 'num', q: `The line y = 2x + c meets the curve y = x(x − 4) at exactly one point. Find c and the point.`, f: [{ l: 'c =', a: -9 }, { l: 'x =', a: 3 }, { l: 'y =', a: -3 }], s: `<ol><li>x² − 4x = 2x + c → x² − 6x − c = 0</li><li>36 + 4c = 0 → <b>c = −9</b></li><li>x² − 6x + 9 = 0 → x = 3, y = 2(3) − 9 = −3 → <b>(3, −3)</b></li></ol>` },
+    { lv: 'H', t: 'mc', q: `x² + (k − 3)x + (3 − 2k) = 0 has two distinct real roots. Find the range of k.`, o: ['k &lt; −3 or k &gt; 1', '−3 &lt; k &lt; 1', 'k &lt; −1 or k &gt; 3', 'k &gt; 1'], a: 0, s: `<ol><li>(k − 3)² − 4(3 − 2k) &gt; 0</li><li>k² − 6k + 9 − 12 + 8k &gt; 0 → k² + 2k − 3 &gt; 0</li><li>(k + 3)(k − 1) &gt; 0 → outside: <b>k &lt; −3 or k &gt; 1</b></li></ol>` },
+    { lv: 'H', t: 'mc', q: `${F(3, 'x')} + 5 = −2x + c has no real roots. Find the range of c.`, o: [`5 − 2${S(6)} &lt; c &lt; 5 + 2${S(6)}`, `c &lt; 5 − 2${S(6)} or c &gt; 5 + 2${S(6)}`, `−2${S(6)} &lt; c &lt; 2${S(6)}`, `c &gt; 5 + 2${S(6)}`], a: 0, s: `<ol><li>× x: 3 + 5x = −2x² + cx → 2x² + (5 − c)x + 3 = 0</li><li>(5 − c)² − 24 &lt; 0 → (c − 5)² &lt; 24</li><li>−2${S(6)} &lt; c − 5 &lt; 2${S(6)} → <b>5 − 2${S(6)} &lt; c &lt; 5 + 2${S(6)}</b></li></ol>` },
+    { lv: 'X', m: 6, t: 'num', q: `The equation x² + 3px + p = 0, where p is a constant, has no real roots.<br>(a) Find the range of possible values of p. <b>(4)</b><br>(b) Find the non-zero value of p for which the equation has equal roots. <b>(2)</b>`, f: [{ l: 'lower bound', a: 0 }, { l: 'upper bound', a: 4 / 9 }, { l: '(b) p =', a: 4 / 9 }], s: `<ol><li>(a) 9p² − 4p &lt; 0 → p(9p − 4) &lt; 0</li><li>Critical values 0 and ${F(4, 9)}; ∪ in p, below zero → <b>0 &lt; p &lt; ${F(4, 9)}</b></li><li>(b) 9p² − 4p = 0 → p = 0 or ${F(4, 9)} → <b>p = ${F(4, 9)}</b></li></ol>` }
+  ],
+  gen() {
+    if (Math.random() < .5) {
+      let a, b, c; do { a = rnd(-3, 4); b = rnd(-8, 8); c = rnd(-6, 6); } while (!a);
+      const D = b * b - 4 * a * c;
+      return { lv: 'E', t: 'num', q: `Find the discriminant of ${poly([a, b, c])} = 0.`, f: [{ l: 'b² − 4ac =', a: D }], s: `(${b})² − 4(${a})(${c}) = ${b * b} ${-4 * a * c < 0 ? '−' : '+'} ${Math.abs(4 * a * c)} = <b>${D}</b> → ${D > 0 ? '2 distinct real roots' : D === 0 ? 'equal roots' : 'no real roots'}` };
+    }
+    const s = rnd(2, 7), c = s * s, A = pick([1, 1, 4]); const k = 2 * s * Math.sqrt(A);
+    return { lv: 'M', t: 'num', q: `${A === 1 ? '' : A}x² + kx + ${c} = 0 has equal roots, with k &gt; 0. Find k.`, f: [{ l: 'k =', a: k }], s: `k² − 4(${A})(${c}) = 0 → k² = ${4 * A * c} → <b>k = ${k}</b>` };
+  }
+});
+
+L.push({
+  ref: '1.5', title: 'Completing the square; solving quadratics', diff: 'Easy',
+  short: 'a(x + p)² + q, turning points, four solving methods, hidden quadratics',
+  key: `
+  <h3>Completing the square</h3>
+  <p class="eq">x² + bx + c = (x + ${F('b', 2)})² − (${F('b', 2)})² + c</p>
+  <p>If a ≠ 1, take a out of the x² and x terms first: ax² + bx + c = a[x² + ${F('b', 'a')}x] + c, complete the square inside, then multiply back.</p>
+  <p>From <b>a(x + p)² + q</b>: turning point <b>(−p, q)</b>, minimum if a &gt; 0, maximum if a &lt; 0. The minimum value of the expression is q (because a squared bracket is never negative).</p>
+  <h3>Four ways to solve ax² + bx + c = 0</h3>
+  <ul class="tight">
+    <li><b>Factorise</b> – fastest when it works.</li>
+    <li><b>Formula</b>: x = ${F('−b ± ' + S('b² − 4ac'), '2a')}</li>
+    <li><b>Complete the square</b>, then square-root both sides (remember ±).</li>
+    <li><b>Calculator</b> – fine for checking, but "show your working" questions need algebra.</li>
+  </ul>
+  <h3>Hidden quadratics (in almost every paper)</h3>
+  <p>x − 6x<sup>½</sup> + 4 = 0 is a quadratic in u = x<sup>½</sup>. 2(y − 5)⁶ + 3(y − 5)⁴ − 35(y − 5)² = 0 is part (a)'s cubic with x = (y − 5)². Spot what plays the role of "x", solve, then convert back and <b>reject impossible values</b> (a square or a square root can't be negative) – with a reason.</p>`,
+  ex: [
+    { q: `Write 3x² + 12x + 13 in the form a(x + b)² + c and state the turning point.`, s: [`3[x² + 4x] + 13`, `3[(x + 2)² − 4] + 13`, `3(x + 2)² − 12 + 13 = <b>3(x + 2)² + 1</b>`, `Turning point (−2, 1), a minimum.`] },
+    { q: `Write 11 − 4x − 2x² in the form a + b(x + c)².`, s: [`−2x² − 4x + 11 = −2[x² + 2x] + 11`, `= −2[(x + 1)² − 1] + 11`, `= −2(x + 1)² + 2 + 11 = <b>13 − 2(x + 1)²</b>`, `Maximum point (−1, 13)`], tip: 'When you take out −2, the signs inside flip: −4x becomes +2x inside.' },
+    { q: `Solve x² − 6x + 4 = 0 by completing the square.`, s: [`(x − 3)² − 9 + 4 = 0 → (x − 3)² = 5`, `x − 3 = ±${S(5)}`, `<b>x = 3 ± ${S(5)}</b>`] },
+    { q: `Solve x − 6x<sup>½</sup> + 4 = 0.`, s: [`Let u = x<sup>½</sup> (= ${S('x')}), so x = u²: u² − 6u + 4 = 0`, `u = 3 ± ${S(5)} – both positive, so both are allowed`, `x = u² = (3 ± ${S(5)})² = 9 ± 6${S(5)} + 5`, `<b>x = 14 ± 6${S(5)}</b>`], tip: 'Undo the substitution correctly: √x = u means x = u² (square, don\'t root).' }
+  ],
+  traps: `<ul class="tight">
+    <li>Forgetting to multiply the −(b/2)² by a when a ≠ 1.</li>
+    <li>Turning point of (x − 3)² + 5 is (<b>3</b>, 5), not (−3, 5).</li>
+    <li>Square-rooting without ±.</li>
+    <li>Hidden quadratics: writing ±${S(3)} for x when √x = 3 (it's x = 9), and not rejecting negative values of √x or 3<sup>x</sup>.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Write x² + 8x + 3 in the form (x + p)² + q.`, f: [{ l: 'p =', a: 4 }, { l: 'q =', a: -13 }], s: `(x + 4)² − 16 + 3 = <b>(x + 4)² − 13</b>` },
+    { lv: 'E', t: 'num', q: `Write x² − 10x + 30 in the form (x + p)² + q.`, f: [{ l: 'p =', a: -5 }, { l: 'q =', a: 5 }], s: `(x − 5)² − 25 + 30 = <b>(x − 5)² + 5</b>` },
+    { lv: 'M', t: 'num', q: `Write 2x² − 12x + 14 in the form a(x + b)² + c.`, f: [{ l: 'a =', a: 2 }, { l: 'b =', a: -3 }, { l: 'c =', a: -4 }], s: `2[x² − 6x] + 14 = 2[(x − 3)² − 9] + 14 = <b>2(x − 3)² − 4</b>` },
+    { lv: 'M', t: 'num', q: `Write 4 + 12x − 3x² in the form a + b(x + c)².`, f: [{ l: 'a =', a: 16 }, { l: 'b =', a: -3 }, { l: 'c =', a: -2 }], s: `−3[x² − 4x] + 4 = −3[(x − 2)² − 4] + 4 = <b>16 − 3(x − 2)²</b>` },
+    { lv: 'M', t: 'num', q: `Solve x² + 4x − 1 = 0, giving x = p ± ${S('q')}.`, f: [{ l: 'p =', a: -2 }, { l: 'q =', a: 5 }], s: `(x + 2)² − 5 = 0 → <b>x = −2 ± ${S(5)}</b>` },
+    { lv: 'H', t: 'num', q: `Write ½x² − 10x + 22 in the form a(x + b)² + c.`, f: [{ l: 'a =', a: 0.5 }, { l: 'b =', a: -10 }, { l: 'c =', a: -28 }], s: `½[x² − 20x] + 22 = ½[(x − 10)² − 100] + 22 = <b>½(x − 10)² − 28</b>` },
+    { lv: 'H', t: 'num', set: 1, q: `Solve x − 7x<sup>½</sup> + 10 = 0.`, f: [{ l: 'x =', a: 4 }, { l: 'x =', a: 25 }], s: `u = ${S('x')}: u² − 7u + 10 = 0 → u = 2, 5 → <b>x = 4, 25</b>` },
+    { lv: 'H', t: 'num', q: `Find the maximum value of ${F(1, 'x² − 6x + 13')}.`, f: [{ l: 'max =', a: 0.25 }], s: `x² − 6x + 13 = (x − 3)² + 4, which is at least 4. The fraction is biggest when the bottom is smallest → <b>${F(1, 4)}</b>`, hint: 'complete the square on the bottom' },
+    { lv: 'X', m: 7, t: 'self', q: `(a) Find, using algebra, all solutions of 2x³ + 5x² − 12x = 0. <b>(3)</b><br>(b) Hence find all real solutions of 2(y − 1)⁶ + 5(y − 1)⁴ − 12(y − 1)² = 0. <b>(4)</b>`, s: `<ol><li>(a) x(2x² + 5x − 12) = 0 → x(2x − 3)(x + 4) = 0 <i>(M1 M1)</i></li><li>x = 0, ${F(3, 2)}, −4 <i>(A1)</i></li><li>(b) This is (a) with x = (y − 1)² <i>(M1)</i></li><li>(y − 1)² = 0 → y = 1</li><li>(y − 1)² = ${F(3, 2)} → y = 1 ± ${S(F(3, 2))} = 1 ± ${F(S(6), 2)} <i>(M1 A1)</i></li><li>(y − 1)² = −4 has no real solutions – a square can't be negative <i>(A1 for 3 correct and rejecting this)</i></li></ol>` }
+  ],
+  gen() {
+    const a = pick([1, 1, 1, 2, 3, -1, -2]), p = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]), q = rnd(-9, 9);
+    const b = 2 * a * p, c = a * p * p + q;
+    return { lv: a === 1 ? 'E' : 'M', t: 'num', q: `Write ${poly([a, b, c])} in the form ${a === 1 ? '' : a === -1 ? '−' : a}(x + p)² + q.`, f: [{ l: 'p =', a: p }, { l: 'q =', a: q }], s: `${a === 1 ? `Halve ${b}: (x ${p < 0 ? '−' : '+'} ${Math.abs(p)})² − ${p * p}${sgn(c)}` : `${a}[x²${sgn(b / a)}x]${sgn(c)} = ${a}[(x ${p < 0 ? '−' : '+'} ${Math.abs(p)})² − ${p * p}]${sgn(c)}`} = <b>${a === 1 ? '' : a === -1 ? '−' : a}(x ${p < 0 ? '−' : '+'} ${Math.abs(p)})²${q ? sgn(q) : ''}</b>. Turning point (${-p}, ${q}).` };
+  }
+});
+
+L.push({
+  ref: '1.6', title: 'Simultaneous equations by substitution', diff: 'Medium',
+  short: 'Linear + quadratic, circles, context problems, pairing answers',
+  key: `
+  <ol class="tight">
+    <li><b>Rearrange the linear equation</b> for x or y (choose whichever avoids fractions).</li>
+    <li><b>Substitute</b> into the quadratic one. Expand brackets carefully: (3x + 4)² = 9x² + 24x + 16.</li>
+    <li><b>Rearrange</b> to = 0 and solve the quadratic.</li>
+    <li><b>Substitute each value back into the LINEAR equation</b> to find the partner value.</li>
+    <li>Give answers as <b>pairs</b>: x = …, y = … and x = …, y = …</li>
+  </ol>
+  <p>Geometrically, the solutions are the <b>intersection points</b> of the two graphs. Two solutions = crosses twice, one = tangent, none = no meeting (discriminant &lt; 0, lesson 1.4).</p>
+  <p>Linear + linear: use elimination or substitution – one solution (where two lines cross).</p>`,
+  ex: [
+    { q: `Solve y + 4x + 1 = 0 and y² + 5x² + 2x = 0.`, s: [`From the line: y = −4x − 1`, `Substitute: (−4x − 1)² + 5x² + 2x = 0 → 16x² + 8x + 1 + 5x² + 2x = 0`, `21x² + 10x + 1 = 0 → (7x + 1)(3x + 1) = 0 → x = −${F(1, 7)} or −${F(1, 3)}`, `y = −4x − 1: x = −${F(1, 7)} → y = −${F(3, 7)};  x = −${F(1, 3)} → y = ${F(1, 3)}`] },
+    { q: `Find where x + y = 6 meets y = 6x − 2x² + 1.`, s: [`y = 6 − x → 6 − x = 6x − 2x² + 1`, `2x² − 7x + 5 = 0 → (2x − 5)(x − 1) = 0`, `x = 1 → y = 5;  x = ${F(5, 2)} → y = ${F(7, 2)}`, `<b>(1, 5) and (${F(5, 2)}, ${F(7, 2)})</b>`] },
+    { q: `A rectangular pitch (x &gt; y) has perimeter 350 m and area 7350 m². Find x and y.`, s: [`2x + 2y = 350 → y = 175 − x`, `xy = 7350 → x(175 − x) = 7350`, `x² − 175x + 7350 = 0 → x = ${F('175 ± 35', 2)} = 105 or 70`, `x &gt; y, so <b>x = 105, y = 70</b>`], tip: 'In context questions, use the condition (x > y) to pick the right pair.' }
+  ],
+  traps: `<ul class="tight">
+    <li>Substituting back into the quadratic instead of the line – gives extra wrong values.</li>
+    <li>Squaring a bracket term by term: (3x + 4)² ≠ 9x² + 16.</li>
+    <li>Not pairing values: "x = 2, −3, y = 3, 8" loses the final mark.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Solve x + y = 5 and y = x² − 1. Enter the solution with the <b>larger</b> x.`, f: [{ l: 'x =', a: 2 }, { l: 'y =', a: 3 }], s: `<ol><li>5 − x = x² − 1 → x² + x − 6 = 0 → (x + 3)(x − 2) = 0</li><li>x = 2, y = 3 and x = −3, y = 8</li></ol>` },
+    { lv: 'E', t: 'num', q: `Solve y = 2x and x² + y² = 20. Enter the solution with x &gt; 0.`, f: [{ l: 'x =', a: 2 }, { l: 'y =', a: 4 }], s: `x² + 4x² = 20 → x² = 4 → x = ±2. (2, 4) and (−2, −4)` },
+    { lv: 'M', t: 'num', q: `Solve y − 3x = 4 and x² + y² + 6x − 4y = 4. Enter the solution with the larger x.`, f: [{ l: 'x =', a: 0.2 }, { l: 'y =', a: 4.6 }], s: `<ol><li>y = 3x + 4: x² + 9x² + 24x + 16 + 6x − 12x − 16 = 4</li><li>10x² + 18x − 4 = 0 → 5x² + 9x − 2 = 0 → (5x − 1)(x + 2) = 0</li><li>x = ${F(1, 5)}, y = ${F(23, 5)};  x = −2, y = −2</li></ol>` },
+    { lv: 'M', t: 'num', q: `A rectangle (x &gt; y) has perimeter 34 cm and area 60 cm². Find x and y.`, f: [{ l: 'x =', a: 12 }, { l: 'y =', a: 5 }], s: `x + y = 17, xy = 60 → x² − 17x + 60 = 0 → (x − 12)(x − 5) = 0 → <b>x = 12, y = 5</b>` },
+    { lv: 'M', t: 'num', q: `A tree's height is modelled by H = at + b. After 2 years H = 1.85 m, after 7 years H = 3.45 m. Find a and b.`, f: [{ l: 'a =', a: 0.32 }, { l: 'b =', a: 1.21 }], s: `Subtract: 5a = 1.6 → a = 0.32; b = 1.85 − 0.64 = 1.21` },
+    { lv: 'H', t: 'mc', q: `Solve xy = 6 and y = x³ − 5x.`, o: [`(${S(6)}, ${S(6)}) and (−${S(6)}, −${S(6)})`, `(${S(6)}, ${S(6)}) only`, `(2, 3) and (3, 2)`, `(${S(6)}, −${S(6)}) and (−${S(6)}, ${S(6)})`], a: 0, s: `<ol><li>x(x³ − 5x) = 6 → x⁴ − 5x² − 6 = 0</li><li>(x² − 6)(x² + 1) = 0; x² = −1 impossible</li><li>x = ±${S(6)}, y = ${F(6, 'x')} = ±${S(6)} (same sign)</li></ol>` },
+    { lv: 'X', m: 6, t: 'num', q: `The line y = 2x − 3 meets the curve y = x² − 4x + 5 at P and Q. Find the exact length PQ in the form k${S(5)}.`, f: [{ l: 'k =', a: 2 }], s: `<ol><li>x² − 4x + 5 = 2x − 3 → x² − 6x + 8 = 0 → x = 2, 4</li><li>P(2, 1), Q(4, 5)</li><li>PQ = ${S('2² + 4²')} = ${S(20)} = <b>2${S(5)}</b></li></ol>` },
+    { lv: 'X', m: 7, t: 'self', q: `(a) Given that 2xy − 3x² = 50 and y − x³ + 6x = 0, show that 2x⁴ − 15x² − 50 = 0. <b>(2)</b><br>(b) Hence solve the simultaneous equations, giving answers in fully simplified surd form. <b>(5)</b>`, s: `<ol><li>(a) y = x³ − 6x → 2x(x³ − 6x) − 3x² = 50 → 2x⁴ − 12x² − 3x² − 50 = 0 → 2x⁴ − 15x² − 50 = 0 ✓</li><li>(b) (2x² + 5)(x² − 10) = 0</li><li>x² = −${F(5, 2)} impossible; x² = 10 → x = ±${S(10)}</li><li>y = x³ − 6x = x(x² − 6) = 4x → y = ±4${S(10)}</li><li><b>x = ${S(10)}, y = 4${S(10)}</b> and <b>x = −${S(10)}, y = −4${S(10)}</b></li></ol>` }
+  ]
+});
+/* ================= lesson content (1.7 – 1.12) ================= */
+L.push({
+  ref: '1.7', title: 'Interpret linear & quadratic inequalities graphically', diff: 'Medium',
+  short: 'f(x) > g(x) means “curve above line”; brackets, fractions, set notation',
+  key: `
+  <ul class="tight">
+    <li><b>f(x) &gt; g(x)</b> ⇔ the graph of f is <b>above</b> the graph of g. <b>f(x) &lt; g(x)</b> ⇔ below.</li>
+    <li>f(x) &gt; 0 ⇔ the curve is above the <b>x-axis</b>.</li>
+    <li>The boundaries (critical values) are where the graphs <b>meet</b> – solve f(x) = g(x).</li>
+    <li>Strict (&lt;, &gt;) → boundary not included. ≤, ≥ → included.</li>
+  </ul>
+  <h3>Writing the answer</h3>
+  <ul class="tight">
+    <li>One piece: <b>−2 &lt; x &lt; 4</b>, or in set notation {x : −2 &lt; x &lt; 4}.</li>
+    <li>Two pieces: <b>x &lt; −2 or x &gt; 4</b>, or {x : x &lt; −2} ∪ {x : x &gt; 4}.</li>
+    <li>Both conditions at once (and): find the <b>overlap</b> – a number line helps. ∩ means intersection/overlap.</li>
+  </ul>
+  <h3>Inequalities with x in a fraction</h3>
+  <p>For ${F(3, 'x')} &gt; 4 you <b>cannot</b> just multiply by x (if x is negative the sign flips). Either sketch y = ${F(3, 'x')} and y = 4, or multiply both sides by <b>x²</b> (always positive) and solve the resulting quadratic inequality.</p>`,
+  ex: [
+    { q: `Sketch y = x + 2 and y = x² − x − 6. Hence solve x² − 2x − 8 &lt; 0.`, s: [`x² − x − 6 &lt; x + 2 is the same as x² − 2x − 8 &lt; 0`, `Meeting points: x² − 2x − 8 = 0 → (x − 4)(x + 2) = 0 → x = −2, 4`, `The ∪ curve is below the line between them`, `<b>−2 &lt; x &lt; 4</b>`] },
+    { q: `Solve ${F(3, 'x')} &gt; 4.`, s: [`Multiply by x² (positive): 3x &gt; 4x²`, `0 &gt; 4x² − 3x → x(4x − 3) &lt; 0`, `Critical values 0 and ${F(3, 4)}; between them`, `<b>0 &lt; x &lt; ${F(3, 4)}</b> (check: x = −1 gives −3 &gt; 4? No ✓)`], tip: 'Multiplying by x would wrongly give x < 3/4, which includes negative x.' },
+    { q: `Solve 4x² − 3x + 7 ≥ 4x + 9.`, s: [`4x² − 7x − 2 ≥ 0`, `(4x + 1)(x − 2) ≥ 0 → critical values −${F(1, 4)} and 2`, `∪ shape, want ≥ 0 → outside`, `<b>x ≤ −${F(1, 4)} or x ≥ 2</b>`] }
+  ],
+  traps: `<ul class="tight">
+    <li>Writing "4 &lt; x &lt; −2" or "−2 &gt; x &gt; 4" – impossible statements. Two-piece answers need "or".</li>
+    <li>Multiplying by something that could be negative (x, or k) without flipping/checking.</li>
+    <li>Using ≤ when the question has &lt; – check strictness at the end.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'mc', q: `Solve x² − 9 &gt; 0.`, o: ['x &lt; −3 or x &gt; 3', '−3 &lt; x &lt; 3', 'x &gt; 3', 'x &gt; ±3'], a: 0, s: `Roots ±3; ∪ shape is above the axis outside the roots.` },
+    { lv: 'E', t: 'num', q: `Solve 2x + 5 &lt; 11. Enter the boundary value (the answer is x &lt; ?).`, f: [{ l: 'x &lt;', a: 3 }], s: `2x &lt; 6 → <b>x &lt; 3</b>` },
+    { lv: 'M', t: 'mc', q: `Solve ${F(3, 'x')} &gt; 4.`, o: [`0 &lt; x &lt; ${F(3, 4)}`, `x &lt; ${F(3, 4)}`, `x &gt; ${F(3, 4)}`, `x &lt; 0 or x &gt; ${F(3, 4)}`], a: 0, s: `See worked example 2.` },
+    { lv: 'M', t: 'mc', q: `Using the graphs y = x² + x − 6 and y = x + 2, solve x² + x − 6 &lt; x + 2.`, o: [`−2${S(2)} &lt; x &lt; 2${S(2)}`, `x &lt; −2${S(2)} or x &gt; 2${S(2)}`, `−2 &lt; x &lt; 4`, `−8 &lt; x &lt; 8`], a: 0, s: `x² − 8 &lt; 0 → x² &lt; 8 → <b>−2${S(2)} &lt; x &lt; 2${S(2)}</b>` },
+    { lv: 'H', t: 'num', q: `Find the set of values of x for which both 3x − 5 &gt; x + 1 <b>and</b> x² − 7x + 10 &lt; 0. (Answer is a &lt; x &lt; b.)`, f: [{ l: 'a =', a: 3 }, { l: 'b =', a: 5 }], s: `<ol><li>2x &gt; 6 → x &gt; 3</li><li>(x − 2)(x − 5) &lt; 0 → 2 &lt; x &lt; 5</li><li>Overlap: <b>3 &lt; x &lt; 5</b></li></ol>` },
+    { lv: 'H', t: 'mc', q: `Solve ${F(2, 'x')} &lt; x − 1.`, o: ['−1 &lt; x &lt; 0 or x &gt; 2', 'x &gt; 2', 'x &lt; −1 or x &gt; 2', '−1 &lt; x &lt; 2'], a: 0, s: `<ol><li>× x²: 2x &lt; x³ − x² → x³ − x² − 2x &gt; 0 → x(x − 2)(x + 1) &gt; 0</li><li>Positive cubic with roots −1, 0, 2 is above the axis for −1 &lt; x &lt; 0 and x &gt; 2</li></ol>` },
+    { lv: 'X', m: 7, t: 'num', q: `A rectangle has length (x + 4) cm and width (x − 1) cm. Its perimeter is greater than 20 cm and its area is less than 66 cm².<br>(a) Show that x &gt; 3.5. <b>(2)</b><br>(b) Form and solve a quadratic inequality for the area. <b>(4)</b><br>(c) Hence state the range of possible values of x, a &lt; x &lt; b. <b>(1)</b>`, f: [{ l: 'a =', a: 3.5 }, { l: 'b =', a: 7 }], s: `<ol><li>(a) 2(x + 4) + 2(x − 1) &gt; 20 → 4x + 6 &gt; 20 → x &gt; 3.5</li><li>(b) (x + 4)(x − 1) &lt; 66 → x² + 3x − 70 &lt; 0 → (x + 10)(x − 7) &lt; 0 → −10 &lt; x &lt; 7</li><li>(c) Combine with x &gt; 3.5 (and the width x − 1 &gt; 0): <b>3.5 &lt; x &lt; 7</b></li></ol>` }
+  ]
+});
+
+L.push({
+  ref: '1.8', title: 'Represent inequalities graphically – regions', diff: 'Medium',
+  short: 'Shading, dashed vs solid boundaries, defining a region R',
+  key: `
+  <div class="law">
+    <div>y &gt; f(x)<small>region <b>above</b> the curve</small></div>
+    <div>y &lt; f(x)<small>region <b>below</b> the curve</small></div>
+    <div>&lt; or &gt;<small><b>dashed</b> line (boundary not included)</small></div>
+    <div>≤ or ≥<small><b>solid</b> line (boundary included)</small></div>
+  </div>
+  <h3>“Use inequalities to define the region R”</h3>
+  <ol class="tight">
+    <li>List every boundary of R: each curve, line, axis (y = 0 / x = 0) or vertical line x = k.</li>
+    <li>For each one decide: is R above or below it (left or right for vertical lines)?</li>
+    <li>Check the line style in the diagram: dashed → strict, solid → ≤/≥. If the question doesn't say, either is usually accepted, but be consistent.</li>
+    <li><b>Test a point</b> clearly inside R in every inequality.</li>
+  </ol>
+  <p>Exam regions are often bounded by a quadratic curve, a straight line and an axis. You may need lessons 1.3/1.6 first to find the equations or meeting points.</p>`,
+  ex: [
+    { q: `Shade the region R defined by y &lt; x + 2 and y &gt; x² − x − 6.`, s: [`Draw y = x + 2 <b>dashed</b> (strict) and y = x² − x − 6 <b>dashed</b>`, `y &lt; x + 2 → below the line; y &gt; x² − x − 6 → above (inside) the ∪ curve`, `R is the finite region between them, from x = −2 to x = 4 (where they meet)`] },
+    { q: `R is the finite region bounded by the curve y = 9 − x², the positive x-axis and the positive y-axis (solid lines). Define R.`, s: [`Curve boundary: R is <b>below</b> the curve → y ≤ 9 − x²`, `x-axis: R is above it → y ≥ 0`, `y-axis: R is to the right → x ≥ 0`, `<b>y ≤ 9 − x², y ≥ 0, x ≥ 0</b>. Test (1, 1): 1 ≤ 8 ✓, 1 ≥ 0 ✓, 1 ≥ 0 ✓`] },
+    { q: `C: y = 2x² − 50 and the line l (gradient 3) meet on the negative x-axis. The infinite region R lies in quadrants 2 and 3, to the left of the curve's left arm and above l. Define R.`, s: [`C meets the negative x-axis where 2x² = 50 → x = −5. So l passes through (−5, 0): y = 3(x + 5) = <b>3x + 15</b>`, `Pick a test point inside R, e.g. (−7, 20). Curve there: 2(49) − 50 = 48. Since 20 ≤ 48, R is <b>below/outside</b> the curve's left arm → y ≤ 2x² − 50`, `Line there: 3(−7) + 15 = −6. Since 20 ≥ −6, R is <b>above</b> the line → y ≥ 3x + 15`, `Careful: the curve and line meet again at x = 6.5, and those two inequalities are also true for x &gt; 6.5. R is only in quadrants 2 and 3, so add x ≤ 0`, `<b>y ≤ 2x² − 50, y ≥ 3x + 15, x ≤ 0</b>`], tip: 'Don\'t trust "inside/outside" feelings – a test point settles it every time. Then check whether your inequalities accidentally include another piece of the plane.' }
+  ],
+  traps: `<ul class="tight">
+    <li>Mixing up above/below for a ∩ curve – test a point.</li>
+    <li>Forgetting the axes (y ≥ 0, x ≥ 0) or a vertical line x = k as boundaries.</li>
+    <li>Writing an x-range for R as well as the inequalities isn't wrong, but it can't replace a boundary inequality.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'mc', q: `How is the boundary of y &lt; 2x + 1 drawn?`, o: ['Dashed line', 'Solid line', 'Dotted curve', 'It isn\'t drawn'], a: 0, s: `Strict inequality → boundary not included → dashed.` },
+    { lv: 'E', t: 'mc', q: `Does the point (1, 1) satisfy y &gt; x² − 3?`, o: ['Yes, because 1 &gt; −2', 'No, because 1 &lt; 4', 'Only if the line is solid', 'Yes, because 1 &gt; 1'], a: 0, s: `x² − 3 at x = 1 is −2, and 1 &gt; −2 ✓.` },
+    { lv: 'M', t: 'mc', q: `Which inequalities describe the region above the line y = x + 2 and below the curve y = 8 − x²?`, o: ['y &gt; x + 2 and y &lt; 8 − x²', 'y &lt; x + 2 and y &gt; 8 − x²', 'y &gt; x + 2 and y &gt; 8 − x²', 'y &lt; x + 2 and y &lt; 8 − x²'], a: 0, s: `Above → y &gt; line. Below → y &lt; curve.` },
+    { lv: 'M', t: 'mc', q: `R is bounded by y = 9 − x², the positive x-axis and the positive y-axis. Which defines R?`, o: ['y ≤ 9 − x², y ≥ 0, x ≥ 0', 'y ≥ 9 − x², y ≥ 0, x ≥ 0', 'y ≤ 9 − x², y ≤ 0, x ≥ 0', 'y ≤ 9 − x², x ≥ 3'], a: 0, s: `Worked example 2.` },
+    { lv: 'H', t: 'mc', q: `R is the finite region between y = 6x − 2x² + 1 and x + y = 6, lying <b>between</b> their meeting points x = 1 and x = ${F(5, 2)}. Which defines R?`, o: ['y ≤ 6x − 2x² + 1 and y ≥ 6 − x', 'y ≥ 6x − 2x² + 1 and y ≤ 6 − x', 'y ≤ 6x − 2x² + 1 and y ≤ 6 − x', 'y ≥ 6x − 2x² + 1 and y ≥ 6 − x'], a: 0, hint: 'test x = 2, y = 4.5: curve gives 5, line gives 4', s: `Test (2, 4.5): curve at x = 2 is 12 − 8 + 1 = 5 → 4.5 ≤ 5 ✓ below curve. Line: 6 − 2 = 4 → 4.5 ≥ 4 ✓ above line.` },
+    { lv: 'X', m: 8, t: 'num', q: `(a) On the same axes sketch y = x + 2 and y = x² − x − 6, showing where each crosses the axes. <b>(4)</b><br>(b) Shade the region defined by y &lt; x + 2 and y &gt; x² − x − 6. <b>(1)</b><br>(c) Hence find the set of values of x for which x² − 2x − 8 &lt; 0 (a &lt; x &lt; b). <b>(3)</b>`, f: [{ l: 'a =', a: -2 }, { l: 'b =', a: 4 }], s: `<ol><li>(a) Line: (−2, 0), (0, 2). Curve: (x − 3)(x + 2) → (−2, 0), (3, 0), (0, −6)</li><li>(b) The finite region between the line and the curve</li><li>(c) x² − 2x − 8 = (x − 4)(x + 2) → <b>−2 &lt; x &lt; 4</b></li></ol>` }
+  ]
+});
+
+L.push({
+  ref: '1.9', title: 'Solving linear and quadratic inequalities', diff: 'Medium',
+  short: 'Critical values → sketch → choose the region; flipping signs',
+  key: `
+  <h3>Linear</h3>
+  <p>Solve like an equation, but <b>flip the sign</b> if you multiply or divide by a negative: −3x &gt; 6 → x &lt; −2.</p>
+  <h3>Quadratic – always 4 steps</h3>
+  <ol class="tight">
+    <li>Rearrange to <b>(quadratic) ? 0</b>.</li>
+    <li>Find the <b>critical values</b> (solve = 0). They can be fractions or surds.</li>
+    <li><b>Sketch</b> the parabola through them (∪ if a &gt; 0).</li>
+    <li>&gt; 0 → where the curve is above the axis; &lt; 0 → below.<br>For a ∪: <b>&lt; 0 is between</b> (one inequality), <b>&gt; 0 is outside</b> (two inequalities with "or").</li>
+  </ol>
+  <p>These are the final step of nearly every discriminant (k) question in lesson 1.4.</p>`,
+  ex: [
+    { q: `Solve 7 − 3x &gt; 1.`, s: [`−3x &gt; −6`, `Divide by −3 and <b>flip</b>: <b>x &lt; 2</b>`] },
+    { q: `Solve x² − 5x − 14 ≥ 0. Give the answer in set notation.`, s: [`(x − 7)(x + 2) = 0 → critical values −2 and 7`, `∪ shape, want ≥ 0 → outside, ends included`, `<b>x ≤ −2 or x ≥ 7</b>`, `{x : x ≤ −2} ∪ {x : x ≥ 7}`] },
+    { q: `Solve 3p² − 10p − 8 &gt; 0.`, s: [`(3p + 2)(p − 4) = 0 → p = −${F(2, 3)}, 4`, `∪ shape, &gt; 0 → outside`, `<b>p &lt; −${F(2, 3)} or p &gt; 4</b>`] },
+    { q: `Solve k² − 4k − 1 &gt; 0.`, s: [`Doesn't factorise → formula: k = ${F('4 ± ' + S(20), 2)} = 2 ± ${S(5)}`, `<b>k &lt; 2 − ${S(5)} or k &gt; 2 + ${S(5)}</b>`], tip: 'Surd critical values are normal in exam answers – leave them exact.' }
+  ],
+  traps: `<ul class="tight">
+    <li>Writing x &gt; ±3 for x² &gt; 9 (it's x &lt; −3 or x &gt; 3).</li>
+    <li>Dividing both sides by x or by k (could be negative or zero).</li>
+    <li>For a ∩ quadratic (negative x²) the regions swap. Easiest fix: multiply through by −1 first and <b>flip the sign</b>.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'mc', q: `Solve 5 − 2x &lt; 11.`, o: ['x &gt; −3', 'x &lt; −3', 'x &gt; 3', 'x &lt; 3'], a: 0, s: `−2x &lt; 6 → x &gt; −3 (flipped because ÷ −2)` },
+    { lv: 'E', t: 'mc', q: `Solve x² &lt; 9.`, o: ['−3 &lt; x &lt; 3', 'x &lt; 3', 'x &lt; ±3', 'x &lt; −3 or x &gt; 3'], a: 0, s: `x² − 9 &lt; 0 → between the roots.` },
+    { lv: 'M', t: 'mc', q: `Solve x² − 5x − 14 ≥ 0.`, o: ['x ≤ −2 or x ≥ 7', '−2 ≤ x ≤ 7', 'x ≤ −7 or x ≥ 2', 'x ≥ 7'], a: 0, s: `Worked example 2.` },
+    { lv: 'M', t: 'num', q: `Solve 2x² + x − 6 &lt; 0. The answer is a &lt; x &lt; b.`, f: [{ l: 'a =', a: -2 }, { l: 'b =', a: 1.5 }], s: `(2x − 3)(x + 2) &lt; 0 → <b>−2 &lt; x &lt; ${F(3, 2)}</b>` },
+    { lv: 'M', t: 'mc', q: `Solve 6 + x − x² &gt; 0.`, o: ['−2 &lt; x &lt; 3', 'x &lt; −2 or x &gt; 3', '−3 &lt; x &lt; 2', 'x &gt; 3'], a: 0, s: `× −1 and flip: x² − x − 6 &lt; 0 → (x − 3)(x + 2) &lt; 0 → −2 &lt; x &lt; 3` },
+    { lv: 'H', t: 'mc', q: `Solve 3p² − 10p − 8 &gt; 0.`, o: [`p &lt; −${F(2, 3)} or p &gt; 4`, `−${F(2, 3)} &lt; p &lt; 4`, `p &lt; −4 or p &gt; ${F(2, 3)}`, `p &gt; 4`], a: 0, s: `Worked example 3.` },
+    { lv: 'H', t: 'mc', q: `Solve k² − 4k − 1 &gt; 0.`, o: [`k &lt; 2 − ${S(5)} or k &gt; 2 + ${S(5)}`, `2 − ${S(5)} &lt; k &lt; 2 + ${S(5)}`, `k &gt; 2 + ${S(5)}`, `k &lt; −2 − ${S(5)} or k &gt; −2 + ${S(5)}`], a: 0, s: `Worked example 4.` },
+    { lv: 'X', m: 5, t: 'self', q: `The equation kx² + (k + 3)x + 1 = 0, where k ≠ 0, is a quadratic in x.<br>(a) Show that the discriminant is k² + 2k + 9. <b>(2)</b><br>(b) Hence, by completing the square, prove that the equation has two distinct real roots for all non-zero values of k. <b>(3)</b>`, s: `<ol><li>(a) (k + 3)² − 4(k)(1) = k² + 6k + 9 − 4k = k² + 2k + 9 ✓</li><li>(b) k² + 2k + 9 = (k + 1)² + 8 <i>(M1 A1)</i></li><li>(k + 1)² ≥ 0 so (k + 1)² + 8 ≥ 8 &gt; 0 for all k. Discriminant &gt; 0 → two distinct real roots <i>(A1 – must give the reason and conclusion)</i></li></ol>` }
+  ],
+  gen() {
+    let r1 = rnd(-6, 5), r2 = rnd(r1 + 1, 7); const a = pick([1, 1, -1]); const s = pick(['<', '<=', '>', '>=']);
+    const P = [a, -a * (r1 + r2), a * r1 * r2];
+    const incl = s.length === 2, lt = incl ? '≤' : '&lt;', gt = incl ? '≥' : '&gt;';
+    const between = (s[0] === '<') === (a > 0);
+    const optB = `${r1} ${lt} x ${lt} ${r2}`, optO = `x ${lt} ${r1} or x ${gt} ${r2}`;
+    const lt2 = incl ? '&lt;' : '≤', gt2 = incl ? '&gt;' : '≥';
+    const opts = [between ? optB : optO, between ? optO : optB, between ? `${r1} ${lt2} x ${lt2} ${r2}` : `x ${lt2} ${r1} or x ${gt2} ${r2}`, between ? `x ${lt2} ${r1} or x ${gt2} ${r2}` : `${r1} ${lt2} x ${lt2} ${r2}`];
+    return { lv: 'M', t: 'mc', q: `Solve ${poly(P)} ${signTxt(s)} 0.`, o: opts.map(minus), a: 0, s: `<ol><li>Critical values: ${a < 0 ? '−' : ''}(x ${r1 < 0 ? '+' : '−'} ${Math.abs(r1)})(x ${r2 < 0 ? '+' : '−'} ${Math.abs(r2)}) = 0 → x = ${r1}, ${r2}</li><li>${a > 0 ? '∪' : '∩'} shape; want ${s[0] === '>' ? 'above' : 'below'} the axis → ${between ? 'between' : 'outside'}${incl ? ', ends included' : ''}</li><li><b>${minus(between ? optB : optO)}</b></li></ol>` };
+  }
+});
+
+L.push({
+  ref: '1.10', title: 'Polynomials: expand, collect, factorise (degree ≤ 3)', diff: 'Easy',
+  short: 'Grid method, common factors, cubics from roots',
+  key: `
+  <ul class="tight">
+    <li><b>Expand</b>: every term in one bracket × every term in the other. For three brackets, do two first, then multiply by the third.</li>
+    <li><b>Collect</b> like terms – same power of x only.</li>
+    <li><b>Factorise</b> in this order: ① take out common factors (including x), ② difference of two squares a² − b² = (a − b)(a + b), ③ factorise the quadratic.</li>
+  </ul>
+  <p>In P1, cubics to factorise almost always have <b>x as a common factor</b>: 20x³ − 50x² − 30x = 10x(2x² − 5x − 3) = 10x(2x + 1)(x − 3). (The factor theorem comes in P2.)</p>
+  <p><b>Building a cubic from its graph</b>: roots p, q, r → y = A(x − p)(x − q)(x − r). Use one more point to find A, then expand if asked.</p>`,
+  ex: [
+    { q: `Expand and simplify (2x − 1)(x + 3)(x − 2).`, s: [`First two: (x + 3)(x − 2) = x² + x − 6`, `(2x − 1)(x² + x − 6) = 2x³ + 2x² − 12x − x² − x + 6`, `<b>2x³ + x² − 13x + 6</b>`] },
+    { q: `Factorise fully x³ − 9x.`, s: [`Common factor x: x(x² − 9)`, `Difference of two squares: <b>x(x − 3)(x + 3)</b>`] },
+    { q: `Solve 20x³ − 50x² − 30x = 0.`, s: [`10x(2x² − 5x − 3) = 0`, `10x(2x + 1)(x − 3) = 0`, `<b>x = 0, −${F(1, 2)}, 3</b>`], tip: 'Never divide by x to "simplify" – you lose the solution x = 0.' },
+    { q: `A cubic crosses the x-axis at −4, −2 and 3 and passes through (−1, 6). Find it in the form Ax³ + Bx² + Cx + D.`, s: [`y = A(x + 4)(x + 2)(x − 3)`, `At x = −1: 6 = A(3)(1)(−4) = −12A → A = −½`, `(x + 4)(x + 2)(x − 3) = x³ + 3x² − 10x − 24`, `× (−½): <b>y = −½x³ − ${F(3, 2)}x² + 5x + 12</b>`] }
+  ],
+  traps: `<ul class="tight">
+    <li>Missing a term when expanding three brackets – the grid method prevents this.</li>
+    <li>Not factorising <i>fully</i>: x(x² − 9) still factorises.</li>
+    <li>Sign slips when multiplying negatives: (−x)(−6) = +6x.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Expand (x + 3)(x − 5) = x² + bx + c.`, f: [{ l: 'b =', a: -2 }, { l: 'c =', a: -15 }], s: `x² − 5x + 3x − 15 = x² − 2x − 15` },
+    { lv: 'E', t: 'mc', q: `Factorise fully x³ − 4x.`, o: ['x(x − 2)(x + 2)', 'x(x² − 4)', '(x − 2)(x + 2)', 'x(x − 2)²'], a: 0, s: `x(x² − 4) = x(x − 2)(x + 2)` },
+    { lv: 'M', t: 'num', q: `Expand (2x − 1)(x + 3)(x − 2) = ax³ + bx² + cx + d.`, f: [{ l: 'a =', a: 2 }, { l: 'b =', a: 1 }, { l: 'c =', a: -13 }, { l: 'd =', a: 6 }], s: `Worked example 1.` },
+    { lv: 'M', t: 'num', set: 1, q: `Solve, using algebra, 2x³ + 3x² − 35x = 0.`, f: [{ l: 'x =', a: 0 }, { l: 'x =', a: -5 }, { l: 'x =', a: 3.5 }], s: `x(2x² + 3x − 35) = x(2x − 7)(x + 5) = 0 → x = 0, ${F(7, 2)}, −5` },
+    { lv: 'H', t: 'num', q: `f(x) = ax³ + (6a + 8)x² − a²x, where a &gt; 0. Given f(−1) = 32, find a, then the non-zero roots of f(x) = 0 (smaller first).`, f: [{ l: 'a =', a: 3 }, { l: 'root 1', a: -9 }, { l: 'root 2', a: 1 / 3 }], s: `<ol><li>−a + 6a + 8 + a² = 32 → a² + 5a − 24 = 0 → (a + 8)(a − 3) = 0 → a = 3</li><li>f(x) = 3x³ + 26x² − 9x = x(3x − 1)(x + 9)</li><li>Roots 0, ${F(1, 3)}, −9</li></ol>` },
+    { lv: 'X', m: 5, t: 'num', q: `A cubic C₂: y = Ax³ + Bx² + Cx + D passes through (−1, 6) and crosses the x-axis at −4, −2 and 3. Find A, B, C, D.`, f: [{ l: 'A =', a: -0.5 }, { l: 'B =', a: -1.5 }, { l: 'C =', a: 5 }, { l: 'D =', a: 12 }], s: `Worked example 4: y = −½x³ − ${F(3, 2)}x² + 5x + 12.` }
+  ]
+});
+
+L.push({
+  ref: '1.11', title: 'Curve sketching: cubics, y = k/x, y = k/x², intersections', diff: 'Hard',
+  short: 'Shapes, repeated roots, asymptotes, counting solutions',
+  key: `
+  <h3>Cubics y = a(x − p)(x − q)(x − r)</h3>
+  <ul class="tight">
+    <li>a &gt; 0: ↗ (bottom-left to top-right). a &lt; 0: ↘.</li>
+    <li>Single root → crosses. <b>Squared</b> factor (x − p)² → <b>touches</b> the axis at p (turning point there). Cubed → crosses with a flat inflection.</li>
+    <li>y-intercept: put x = 0 into the brackets.</li>
+  </ul>
+  <h3>Reciprocal graphs</h3>
+  <div class="law">
+    <div>y = ${F('k', 'x')}<small>k &gt; 0: quadrants 1 &amp; 3 · k &lt; 0: 2 &amp; 4</small></div>
+    <div>y = ${F('k', 'x²')}<small>k &gt; 0: both branches above the x-axis</small></div>
+    <div>Asymptotes<small>x = 0 and y = 0 (dashed, label the equations)</small></div>
+    <div>y = ${F('k', 'x²')} + c<small>horizontal asymptote moves to y = c</small></div>
+  </div>
+  <h3>Intersections</h3>
+  <p>The number of solutions of f(x) = g(x) = the number of times the graphs y = f(x) and y = g(x) <b>meet</b>. To find the points, set the equations equal and solve algebraically.</p>
+  <p><b>Sketch marks</b>: right shape · every axis intercept as coordinates · asymptote equations · touching/crossing behaviour correct.</p>`,
+  ex: [
+    { q: `Sketch y = (x + 1)(x − 2)².`, s: [`a = +1 → ↗ shape`, `x = −1: crosses. x = 2 (squared): touches → a minimum on the axis at (2, 0)`, `y-intercept: (1)(−2)² = 4 → (0, 4)`, `So it rises from bottom-left, crosses at −1, goes over a max, comes down to touch at 2, then rises.`] },
+    { q: `Sketch y = ${F(1, 'x²')} − 9, giving asymptotes and intercepts.`, s: [`Shape of ${F(1, 'x²')} moved down 9`, `Asymptotes: <b>x = 0</b> and <b>y = −9</b>`, `x-intercepts: ${F(1, 'x²')} = 9 → x² = ${F(1, 9)} → (±${F(1, 3)}, 0)`, `No y-intercept (x = 0 is the asymptote)`] },
+    { q: `How many real solutions does x² − 4 = ${F(3, 'x')} have?`, s: [`Sketch y = x² − 4 (∪ through ±2) and y = ${F(3, 'x')} (quadrants 1 &amp; 3)`, `Quadrant 1: one crossing. Between x = −2 and 0 the parabola is negative, so it crosses the lower branch twice`, `Check: x³ − 4x − 3 = 0 → (x + 1)(x² − x − 3) = 0 → x = −1, ${F('1 ± ' + S(13), 2)}`, `<b>3 solutions</b>`] }
+  ],
+  traps: `<ul class="tight">
+    <li>Drawing a cubic crossing at a repeated root – it must touch.</li>
+    <li>Letting a reciprocal curve touch or cross its asymptote.</li>
+    <li>Not labelling intercepts as coordinates, or asymptotes with equations.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'num', q: `Find the y-intercept of y = (x − 1)(x + 2)(x − 4).`, f: [{ l: 'y =', a: 8 }], s: `(−1)(2)(−4) = 8` },
+    { lv: 'E', t: 'mc', q: `What are the asymptotes of y = ${F(3, 'x')}?`, o: ['x = 0 and y = 0', 'x = 3 and y = 0', 'x = 0 and y = 3', 'y = 3x'], a: 0, s: `Basic reciprocal – both axes.` },
+    { lv: 'M', t: 'mc', q: `What happens at x = 0 on the graph of y = x²(x − 3)?`, o: ['It touches the x-axis', 'It crosses the x-axis', 'It has an asymptote', 'It crosses the y-axis at y = −3'], a: 0, s: `x² is a squared factor → repeated root → touches (a turning point at the origin).` },
+    { lv: 'M', t: 'num', q: `y = ${F(1, 'x²')} − 9 crosses the positive x-axis at x = ?`, f: [{ l: 'x =', a: 1 / 3 }], s: `x² = ${F(1, 9)} → x = ${F(1, 3)}` },
+    { lv: 'M', t: 'mc', q: `What are the asymptotes of y = ${F(2, 'x')} + 5?`, o: ['x = 0 and y = 5', 'x = 5 and y = 0', 'x = 0 and y = 2', 'x = −5 and y = 0'], a: 0, s: `Translation up 5 moves the horizontal asymptote to y = 5.` },
+    { lv: 'H', t: 'mc', q: `How many real solutions does x(x − 2)(x + 2) = ${F(3, 'x')} have?`, o: ['2', '3', '4', '1'], a: 0, s: `<ol><li>× x: x⁴ − 4x² − 3 = 0</li><li>x² = 2 ± ${S(7)}; 2 − ${S(7)} &lt; 0 impossible</li><li>x² = 2 + ${S(7)} → 2 solutions</li></ol>` },
+    { lv: 'H', t: 'mc', q: `C: y = ${F(1, 'x²')} − 9 and D: y = kx² meet at 4 distinct points. Find the range of k.`, o: [`−${F(81, 4)} &lt; k &lt; 0`, `k &gt; −${F(81, 4)}`, `k &lt; 0`, `0 &lt; k &lt; ${F(81, 4)}`], a: 0, s: `<ol><li>${F(1, 'x²')} − 9 = kx² → kx⁴ + 9x² − 1 = 0. Let u = x²: ku² + 9u − 1 = 0</li><li>4 x-values need 2 distinct <b>positive</b> u-values</li><li>Distinct: 81 + 4k &gt; 0 → k &gt; −${F(81, 4)}</li><li>Both positive: product −${F(1, 'k')} &gt; 0 → k &lt; 0</li><li><b>−${F(81, 4)} &lt; k &lt; 0</b></li></ol>` },
+    { lv: 'X', m: 4, t: 'num', q: `(a) Sketch y = x(x − 4)², showing where it meets the axes. <b>(3)</b><br>(b) The maximum point is at x = ${F(4, 3)}. How many real solutions does x(x − 4)² = 5 have? <b>(1)</b>`, f: [{ l: 'solutions', a: 3 }], s: `<ol><li>(a) Positive cubic; crosses at (0, 0); touches at (4, 0)</li><li>(b) Max value = ${F(4, 3)}(${F(-8, 3)})² = ${F(256, 27)} ≈ 9.48 &gt; 5, so y = 5 cuts the curve <b>3</b> times</li></ol>` }
+  ]
+});
+
+L.push({
+  ref: '1.12', title: 'Transformations: af(x), f(x) + a, f(x + a), f(ax)', diff: 'Hard',
+  short: 'Translations, stretches, reflections; mapping points & asymptotes',
+  key: `
+  <div class="law">
+    <div>f(x) + a<small>up a · (x, y) → (x, y + a)</small></div>
+    <div>f(x + a)<small><b>left</b> a · (x, y) → (x − a, y)</small></div>
+    <div>af(x)<small>vertical stretch ×a · (x, y) → (x, ay)</small></div>
+    <div>f(ax)<small>horizontal stretch ×${F(1, 'a')} · (x, y) → (${F('x', 'a')}, y)</small></div>
+    <div>−f(x)<small>reflect in x-axis · (x, y) → (x, −y)</small></div>
+    <div>f(−x)<small>reflect in y-axis · (x, y) → (−x, y)</small></div>
+  </div>
+  <p><b>Outside</b> the bracket → affects <b>y</b> → does what you expect. <b>Inside</b> → affects <b>x</b> → does the <b>opposite</b> (+3 moves left, ×2 squashes to half).</p>
+  <h3>Exam must-dos</h3>
+  <ul class="tight">
+    <li>Transform every labelled point and each asymptote.</li>
+    <li>Points on the axis that don't move: for af(x), roots stay put; for f(ax), the y-intercept stays put.</li>
+    <li>Solving using transformations: if f(x) = 6 at x = 3, then f(2x) = 6 at x = ${F(3, 2)}.</li>
+  </ul>`,
+  ex: [
+    { q: `P(2, 6) lies on y = f(x). Find the image of P under each transformation.`, s: [`f(x + 3): x − 3 → <b>(−1, 6)</b>`, `2f(x): y × 2 → <b>(2, 12)</b>`, `f(2x): x ÷ 2 → <b>(1, 6)</b>`, `f(−x): <b>(−2, 6)</b>;  f(x) − 4: <b>(2, 2)</b>`] },
+    { q: `Describe y = ${F(1, 'x − 2')} + 3 compared to y = ${F(1, 'x')}, and give its asymptotes.`, s: [`x − 2 inside → right 2. +3 outside → up 3. Translation by vector (2, 3)`, `Asymptotes move with it: <b>x = 2</b> and <b>y = 3</b>`] },
+    { q: `y = f(x) passes through (−4, 6), (−1, 6), (2, 6), (3, 6). State the largest solution of f(2x) = 6.`, s: [`f(x) = 6 at x = −4, −1, 2, 3`, `f(2x) = 6 when 2x = −4, −1, 2, 3 → x = −2, −½, 1, ${F(3, 2)}`, `<b>Largest: ${F(3, 2)}</b>`] },
+    { q: `f(x) = x²(x − 3). Sketch y = f(x + 2), giving the axis intercepts.`, s: [`f touches at 0, crosses at 3. Left 2 → touches at −2, crosses at 1`, `y-intercept: f(0 + 2) = 4(−1) = <b>−4</b>`, `y = (x + 2)²(x − 1): touches (−2, 0), crosses (1, 0), passes through (0, −4)`] }
+  ],
+  traps: `<ul class="tight">
+    <li>f(x + 3) is <b>left</b> 3, not right.</li>
+    <li>f(2x) halves the x-values; it doesn't double them.</li>
+    <li>Forgetting to move the asymptotes and the labelled points.</li>
+  </ul>`,
+  qs: [
+    { lv: 'E', t: 'mc', q: `How does y = f(x + 3) compare with y = f(x)?`, o: ['Translated 3 left', 'Translated 3 right', 'Translated 3 up', 'Stretched ×3'], a: 0, s: `Inside the bracket → opposite: left 3.` },
+    { lv: 'E', t: 'num', q: `(4, −3) lies on y = f(x). Find its image on y = 2f(x).`, f: [{ l: 'x =', a: 4 }, { l: 'y =', a: -6 }], s: `y × 2 → (4, −6)` },
+    { lv: 'M', t: 'num', q: `(6, 1) lies on y = f(x). Find its image on y = f(2x).`, f: [{ l: 'x =', a: 3 }, { l: 'y =', a: 1 }], s: `x ÷ 2 → (3, 1)` },
+    { lv: 'M', t: 'num', q: `What is the horizontal asymptote of y = ${F(1, 'x')} − 5?`, f: [{ l: 'y =', a: -5 }], s: `Down 5 → y = −5` },
+    { lv: 'M', t: 'num', q: `(2, 6) lies on y = f(x). Find its image on y = f(−x).`, f: [{ l: 'x =', a: -2 }, { l: 'y =', a: 6 }], s: `Reflect in the y-axis → (−2, 6)` },
+    { lv: 'H', t: 'num', q: `y = f(x) has a maximum at (2, 5). Find the maximum point of y = 3f(x + 1).`, f: [{ l: 'x =', a: 1 }, { l: 'y =', a: 15 }], s: `x + 1 inside → left 1: x = 1. ×3 outside: y = 15 → (1, 15)` },
+    { lv: 'H', t: 'num', q: `y = f(x) has a maximum at (2, 5). Find the corresponding point on y = f(2x) − 1.`, f: [{ l: 'x =', a: 1 }, { l: 'y =', a: 4 }], s: `x ÷ 2 → 1; y − 1 → 4 → (1, 4)` },
+    { lv: 'H', t: 'num', q: `y = f(x) passes through (−4, 6), (−1, 6), (2, 6) and (3, 6). State the largest solution of f(2x) = 6.`, f: [{ l: 'x =', a: 1.5 }], s: `Worked example 3 → ${F(3, 2)}` },
+    { lv: 'X', m: 4, t: 'num', q: `f(x) = x²(x − 3). The curve y = f(x + 2) touches the x-axis at A, crosses it at B and crosses the y-axis at C. Find the x-coordinates of A and B and the y-coordinate of C.`, f: [{ l: 'A: x =', a: -2 }, { l: 'B: x =', a: 1 }, { l: 'C: y =', a: -4 }], s: `Worked example 4.` }
+  ],
+  gen() {
+    const x = rnd(-5, 5), y = rnd(-6, 6); const a = pick([2, 3, -2, 4, -3]); const T = pick(['up', 'in', 'st', 'hs', 'rx', 'ry']);
+    const nm = { up: `f(x) ${a < 0 ? '−' : '+'} ${Math.abs(a)}`, in: `f(x ${a < 0 ? '−' : '+'} ${Math.abs(a)})`, st: `${a}f(x)`, hs: `f(${a}x)`, rx: '−f(x)', ry: 'f(−x)' }[T];
+    const img = { up: [x, y + a], in: [x - a, y], st: [x, a * y], hs: [x / a, y], rx: [x, -y], ry: [-x, y] }[T];
+    const why = { up: `y ${a < 0 ? '−' : '+'} ${Math.abs(a)}`, in: `x ${a < 0 ? '+' : '−'} ${Math.abs(a)} (opposite!)`, st: `y × ${a}`, hs: `x ÷ ${a} (opposite!)`, rx: 'y → −y', ry: 'x → −x' }[T];
+    return { lv: 'M', t: 'num', q: `(${x}, ${y}) lies on y = f(x). Find its image on y = ${nm}.`, f: [{ l: 'x =', a: img[0] }, { l: 'y =', a: img[1] }], s: `${why} → <b>(${nice(img[0])}, ${nice(img[1])})</b>`.replace(/-/g, '−') };
+  }
+});
+/* ================= app ================= */
+const app = $('#app'), side = $('#side'), scrim = $('#scrim');
+const openNav = o => { side.classList.toggle('open', o); scrim.classList.toggle('open', o); };
+$('#menuBtn').onclick = () => openNav(!side.classList.contains('open'));
+scrim.onclick = () => openNav(false);
+
+const qid = (ref, i) => `${ref}#${i}`;
+const lessonProgress = l => { const n = l.qs.length; const d = l.qs.filter((q, i) => store.d.q[qid(l.ref, i)]).length; return [d, n]; };
+
+function buildNav(active) {
+  const allQ = L.reduce((s, l) => s + l.qs.length, 0), doneQ = L.reduce((s, l) => s + lessonProgress(l)[0], 0);
+  side.innerHTML = `<a href="#" class="${!active ? 'on' : ''}"><span class="ref">⌂</span>Home</a>
+    <h4>Lessons</h4>` + L.map(l => {
+    const [d, n] = lessonProgress(l);
+    return `<a href="#${l.ref}" class="${active === l.ref ? 'on' : ''}"><span class="ref">${l.ref}</span><span>${l.title.split(':')[0].split('–')[0].split(';')[0]}</span><span class="tick">${store.d.conf[l.ref] ? '✓' : d ? `${d}/${n}` : ''}</span></a>`;
+  }).join('') + `<h4>Test yourself</h4><a href="#exam" class="${active === 'exam' ? 'on' : ''}"><span class="ref">⏱</span>Exam-style paper</a>
+    <div class="small muted" style="padding:12px 10px">${doneQ}/${allQ} questions solved · progress is saved in this browser</div>`;
+  side.querySelectorAll('a').forEach(a => a.addEventListener('click', () => openNav(false)));
+}
+
+function home() {
+  buildNav(null);
+  document.title = 'IAL P1 – Algebra & Functions (1.1–1.12)';
+  app.innerHTML = `<div class="hero"><h1>Algebra &amp; Functions</h1><p>Edexcel IAL Pure Mathematics 1 · spec points 1.1–1.12. Each lesson has the key ideas, step-by-step worked examples, an interactive graph or tool, the classic traps, and questions from easy up to exam standard.</p></div>
+  <div class="card tip"><b>How to use this</b><ul class="tight">
+    <li>Work through a lesson top to bottom. Press <b>Next step</b> on worked examples and try to predict each line before you see it.</li>
+    <li>Play with the interactive tool until you can predict what it'll do.</li>
+    <li>Do the questions in order: <span class="pill E">Easy</span> → <span class="pill M">Medium</span> → <span class="pill H">Hard</span> → <span class="pill X">Exam-style</span>. Use <b>New question</b> for unlimited practice.</li>
+    <li>When you're confident, tick the box at the bottom of the lesson, then sit the timed <a href="#exam">exam-style paper</a>.</li>
+  </ul></div>
+  <h2>Lessons</h2><div class="grid-l">${L.map(l => {
+    const [d, n] = lessonProgress(l);
+    return `<a class="lc" href="#${l.ref}"><div class="r1"><b>${l.ref}</b><span class="diff ${l.diff}">${l.diff}</span>${store.d.conf[l.ref] ? '<span class="good">✓ confident</span>' : ''}</div><div class="t">${l.title}</div><div class="small muted" style="margin-bottom:8px">${l.short}</div><div class="bar"><i style="width:${n ? d / n * 100 : 0}%"></i></div><div class="small muted" style="margin-top:4px">${d}/${n} questions</div></a>`;
+  }).join('')}</div>
+  <div class="card" style="margin-top:18px"><h2>⏱ Exam-style paper</h2><p>All the exam-standard questions from every lesson in one timed paper (about 1 minute per mark, like the real thing).</p><a class="btn" href="#exam" style="text-decoration:none;display:inline-block">Start the paper</a></div>
+  <p class="small muted center" style="margin-top:24px"><button class="btn ghost small" id="reset">Reset all progress</button></p>`;
+  $('#reset').onclick = () => { if (confirm('Clear all saved progress on this device?')) { store.d = { conf: {}, q: {} }; store.save(); home(); } };
+}
+
+function lesson(l) {
+  buildNav(l.ref);
+  document.title = `${l.ref} ${l.title} – IAL P1`;
+  const i = L.indexOf(l), prev = L[i - 1], next = L[i + 1];
+  app.innerHTML = '';
+  app.appendChild(h('div', {}, `<div class="small muted">Spec point ${l.ref} · <span class="diff ${l.diff}">${l.diff}</span></div><h1>${l.title}</h1><p class="sub">${l.short}</p>`));
+  app.appendChild(h('div', { class: 'card key' }, `<h2>Key ideas</h2>${l.key}`));
+  l.ex.forEach((ex, k) => app.appendChild(renderEx(ex, k)));
+  const wc = h('div', { class: 'card widget' }, `<h2>Interactive</h2>`);
+  const wb = h('div'); wc.appendChild(wb); app.appendChild(wc);
+  try { W[l.ref](wb); } catch (e) { wb.innerHTML = '<p class="badc">This tool failed to load.</p>'; console.error(e); }
+  app.appendChild(h('div', { class: 'card trap' }, `<h2>⚠ Common mistakes</h2>${l.traps}`));
+  // questions
+  const qc = h('div', { class: 'card' }, `<h2>Practice questions</h2><p class="small muted">Type answers as numbers or fractions (e.g. <code>-3/2</code>, <code>0.25</code>). Exam-style ones show the mark allocation. Some questions need two or more boxes.</p>`);
+  const filt = h('div', { class: 'qfilter' }); qc.appendChild(filt);
+  const list = h('div'); qc.appendChild(list);
+  l.qs.forEach((q, k) => list.appendChild(renderQ(q, qid(l.ref, k), () => buildNav(l.ref))));
+  const lvs = ['all', 'E', 'M', 'H', 'X'];
+  lvs.forEach(v => {
+    const b = h('button', { class: v === 'all' ? 'on' : '' }, v === 'all' ? `All (${l.qs.length})` : `${LV[v]} (${l.qs.filter(q => q.lv === v).length})`);
+    b.onclick = () => { filt.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); list.querySelectorAll('.qq').forEach(x => x.style.display = (v === 'all' || x.dataset.lv === v) ? '' : 'none'); };
+    if (v === 'all' || l.qs.some(q => q.lv === v)) filt.appendChild(b);
+  });
+  app.appendChild(qc);
+  if (l.gen) {
+    const gc = h('div', { class: 'card' }, `<h2>♾ Unlimited practice</h2><p class="small muted">Randomly generated, so it's different every time. Do these until you get 5 in a row right.</p>`);
+    const slot = h('div'); const streak = h('div', { class: 'small', style: 'margin-top:6px;font-weight:700' }, 'Streak: 0');
+    let st = 0, cur;
+    const nb = h('button', { class: 'btn' }, 'New question');
+    const make = () => {
+      slot.innerHTML = ''; const q = l.gen(); let answered = false;
+      cur = renderQ(q, null, (m, first) => { if (answered) return; answered = true; st = first ? st + 1 : 0; streak.textContent = `Streak: ${st}${st >= 5 ? ' 🔥 nailed it!' : ''}`; });
+      slot.appendChild(cur);
+    };
+    nb.onclick = () => { if (cur && !cur.classList.contains('done')) { st = 0; streak.textContent = 'Streak: 0'; } make(); };
+    gc.append(slot, nb, streak); app.appendChild(gc); make();
+  }
+  const conf = h('div', { class: 'card tip' });
+  conf.innerHTML = `<label class="confident"><input type="checkbox" ${store.d.conf[l.ref] ? 'checked' : ''}> I'm confident with ${l.ref} (matches the Done column in your tracker)</label>`;
+  conf.querySelector('input').onchange = e => { store.d.conf[l.ref] = e.target.checked; store.save(); buildNav(l.ref); };
+  app.appendChild(conf);
+  app.appendChild(h('div', { class: 'navbtns' }, `${prev ? `<a class="btn ghost" href="#${prev.ref}">← ${prev.ref}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${next.ref}">${next.ref} →</a>` : `<a class="btn" href="#exam">Exam paper →</a>`}`));
+  app.querySelectorAll('.navbtns a').forEach(a => a.style.textDecoration = 'none');
+}
+
+let timerInt = null;
+function exam() {
+  buildNav('exam');
+  document.title = 'Exam-style paper – IAL P1 1.1–1.12';
+  const qs = []; L.forEach(l => l.qs.forEach((q, i) => { if (q.lv === 'X') qs.push([l, q, i]); }));
+  const total = qs.reduce((s, [, q]) => s + (q.m || 1), 0);
+  const mins = Math.round(total * 1.1);
+  app.innerHTML = `<h1>Exam-style paper</h1><p class="sub">${qs.length} questions · ${total} marks · suggested time ${mins} minutes. Calculator allowed, but show full working on paper, as in the real exam. Questions with answer boxes are marked automatically. For the rest, open the mark scheme and mark yourself honestly.</p>`;
+  const tb = h('div', { class: 'timer' });
+  tb.innerHTML = `<span class="clock">${mins}:00</span><button class="btn small" id="tgo">Start</button><button class="btn ghost small" id="treset">Reset</button><span class="score" id="score">Score: 0 / ${total}</span>`;
+  app.appendChild(tb);
+  const clock = tb.querySelector('.clock'); let left = mins * 60, running = false;
+  const show = () => { const m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60; clock.textContent = `${left < 0 ? '+' : ''}${m}:${String(s).padStart(2, '0')}`; clock.classList.toggle('low', left < 300); };
+  clearInterval(timerInt);
+  const go = tb.querySelector('#tgo');
+  go.onclick = () => { running = !running; go.textContent = running ? 'Pause' : 'Resume'; if (running) timerInt = setInterval(() => { left--; show(); if (left === 0) alert('Time is up! Finish the line you are on, then mark your paper.'); }, 1000); else clearInterval(timerInt); };
+  tb.querySelector('#treset').onclick = () => { clearInterval(timerInt); running = false; left = mins * 60; go.textContent = 'Start'; show(); };
+  const scores = {}; const sc = tb.querySelector('#score');
+  const upd = () => { sc.textContent = `Score: ${Object.values(scores).reduce((a, b) => a + b, 0)} / ${total}`; };
+  qs.forEach(([l, q, i], k) => {
+    const wrap = h('div', {}, `<h3>Question ${k + 1} <span class="small muted">(from ${l.ref})</span></h3>`);
+    const key = qid(l.ref, i);
+    wrap.appendChild(renderQ(q, key, (m, first) => { scores[key] = q.t === 'self' ? m : (first ? (q.m || 1) : Math.floor((q.m || 1) / 2)); upd(); }));
+    app.appendChild(wrap);
+  });
+  app.appendChild(h('div', { class: 'card tip' }, `<b>Marking rule used here:</b> auto-marked questions score full marks if right first time, and half marks if you needed more tries (like losing accuracy marks). Then go back to the lesson for any question you dropped marks on.`));
+}
+
+function route() {
+  clearInterval(timerInt);
+  const r = decodeURIComponent(location.hash.slice(1));
+  const l = L.find(x => x.ref === r);
+  if (l) lesson(l); else if (r === 'exam') exam(); else home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body></html>
